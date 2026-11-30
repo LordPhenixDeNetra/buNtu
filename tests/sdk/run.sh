@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Preuves SDK officiels (Python + TypeScript) contre buNtu et le simulateur (T1.13).
+# Preuves SDK officiels (Python, TypeScript, Go) contre buNtu et le simulateur (T1.13).
 set -euo pipefail
 
 cargo build --release -p buntu-cli -p buntu-mock-provider
@@ -36,3 +36,4 @@ done
 export BUNTU_BASE_URL=http://127.0.0.1:19000
 python -m pytest tests/sdk/python -q
 (cd tests/sdk/ts && npm install --silent && node test_gateway.mjs)
+(cd tests/sdk/go && go test ./...)

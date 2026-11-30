@@ -35,7 +35,8 @@ millisecondes d'un modèle.
 - [x] SDK officiels OpenAI (Python, TypeScript) et Anthropic (Python) vérifiés en CI, job `sdk`
   (T1.13, T1.14).
 - [ ] SDK Anthropic TypeScript ajouté au job `sdk`.
-- [ ] SDK OpenAI **Go** ajouté au job `sdk`, priorité côté serveur.
+- [x] SDK OpenAI **Go** ajouté au job `sdk` (2026-11-30) : réponse, flux, embeddings et
+  liste des modèles (`tests/sdk/go`).
 - [ ] SDK OpenAI **Java** ajouté au job `sdk`.
 - [ ] SDK OpenAI **.NET** ajouté au job `sdk`.
 - [ ] Point d'entrée natif Google GenAI `/genai/v1beta/...` pour le SDK Google (FR-API-4, priorité
@@ -74,7 +75,7 @@ console.
 ## Ordre conseillé
 
 1. ~~ADR-0010 et fermeture de la question du cahier~~ : fait le 2026-11-30.
-2. Go dans le job `sdk` : la promesse « tout langage » devient vérifiée.
+2. ~~Go dans le job `sdk`~~ : fait le 2026-11-30.
 3. Nom du paquet Python, puis paquet et `serve()` : c'est le gain d'adoption le plus fort.
 4. SDK d'administration TypeScript puis Python (T4.4, phase 4).
 5. Le reste à la demande.

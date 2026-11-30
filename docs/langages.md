@@ -15,7 +15,7 @@ venir), une valeur quelconque convient.
 | --- | --- | --- |
 | Python | `openai`, `anthropic` (officiels) | oui (job `sdk`) |
 | TypeScript / JavaScript | `openai` (officiel) | oui (job `sdk`) |
-| Go | `github.com/openai/openai-go/v3` (officiel) | non |
+| Go | `github.com/openai/openai-go/v3` (officiel) | oui (job `sdk`) |
 | Java / Kotlin | `com.openai:openai-java` (officiel) | non |
 | C# / .NET | `OpenAI` (officiel) | non |
 | Tout autre langage | HTTP + JSON | — |
