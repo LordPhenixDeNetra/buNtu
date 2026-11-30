@@ -34,7 +34,8 @@ millisecondes d'un modèle.
   Go, Java, C#, HTTP (2026-11-30).
 - [x] SDK officiels OpenAI (Python, TypeScript) et Anthropic (Python) vérifiés en CI, job `sdk`
   (T1.13, T1.14).
-- [ ] SDK Anthropic TypeScript ajouté au job `sdk`.
+- [x] SDK Anthropic TypeScript ajouté au job `sdk` (2026-11-30) : réponse et flux
+  (`tests/sdk/ts/test_anthropic.mjs`).
 - [x] SDK OpenAI **Go** ajouté au job `sdk` (2026-11-30) : réponse, flux, embeddings et
   liste des modèles (`tests/sdk/go`).
 - [ ] SDK OpenAI **Java** ajouté au job `sdk`.

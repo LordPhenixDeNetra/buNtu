@@ -14,7 +14,7 @@ venir), une valeur quelconque convient.
 | Langage | SDK | Vérifié en CI |
 | --- | --- | --- |
 | Python | `openai`, `anthropic` (officiels) | oui (job `sdk`) |
-| TypeScript / JavaScript | `openai` (officiel) | oui (job `sdk`) |
+| TypeScript / JavaScript | `openai`, `@anthropic-ai/sdk` (officiels) | oui (job `sdk`) |
 | Go | `github.com/openai/openai-go/v3` (officiel) | oui (job `sdk`) |
 | Java / Kotlin | `com.openai:openai-java` (officiel) | non |
 | C# / .NET | `OpenAI` (officiel) | non |
