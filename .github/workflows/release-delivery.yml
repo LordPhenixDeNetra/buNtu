@@ -1,7 +1,7 @@
 name: Release delivery
 
-# Livraison complémentaire à cargo-dist (T1.25) : image multi-arch, binaires bruts pour le
-# lanceur npx, signatures cosign et SBOM.
+# Livraison complémentaire à cargo-dist (T1.25) : image multi-arch, binaires bruts pour les
+# lanceurs npx et Python (`buntuu`, ADR-0010), signatures cosign et SBOM.
 #
 # Déclenchement : workflow_run à la fin du workflow « Release ». Un déclenchement direct sur
 # l'événement `release: published` ne fonctionne pas ici, car la release est créée par
@@ -218,6 +218,55 @@ jobs:
             cosign sign-blob --yes --bundle "checksums/${name}.sigstore.json" "checksums/${name}"
           done
           gh release upload "$tag" checksums/*.sigstore.json --clobber
+
+  pypi:
+    name: publish the Python package
+    needs: [binaries]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    # Paquet `buntuu` (ADR-0010) : roues construites à partir des binaires signés de la release,
+    # sans recompilation. Publication de confiance PyPI (OIDC) : aucun jeton stocké. Prérequis
+    # côté PyPI (une fois) : éditeur « en attente » pour le projet `buntuu`, ce dépôt, ce fichier
+    # (`release-delivery.yml`) et l'environnement `pypi`.
+    # https://docs.pypi.org/trusted-publishers/using-a-publisher/ (consulté le 2026-11-30).
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.event.workflow_run.head_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check that every version matches the tag (ADR-0009)
+        run: node scripts/release.mjs check "${{ inputs.tag || github.event.workflow_run.head_branch }}"
+
+      - name: Download the published binaries and their checksums
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
+        run: |
+          for asset in buntu-x86_64-unknown-linux-musl buntu-aarch64-unknown-linux-musl \n                       buntu-aarch64-apple-darwin buntu-x86_64-pc-windows-msvc.exe; do
+            gh release download "$RELEASE_TAG" --dir dist-bin --pattern "$asset" --pattern "$asset.sha256"
+          done
+
+      - name: Build the wheels (checksums verified)
+        run: python python/build_wheels.py --version "${{ inputs.tag || github.event.workflow_run.head_branch }}" --binaries dist-bin --out dist
+
+      - name: Smoke test the Linux wheel
+        run: |
+          python -m venv /tmp/buntuu
+          /tmp/buntuu/bin/pip install dist/*manylinux_2_17_x86_64*.whl
+          /tmp/buntuu/bin/buntu --version
+          /tmp/buntuu/bin/python -c "import buntuu, urllib.request; g = buntuu.serve(); print(urllib.request.urlopen(g.base_url + '/ready').status); g.stop()"
+
+      - name: Publish (trusted publishing)
+        uses: pypa/gh-action-pypi-publish@release/v1
 
   npm:
     name: publish the npx launcher
