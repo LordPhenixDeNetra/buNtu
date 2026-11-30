@@ -113,3 +113,39 @@ git push origin vX.Y.Z
   release GitHub fautive comme *pre-release* avec un avertissement en tête des notes.
 - **Tag poussé par erreur** (workflow pas encore terminé) : annuler le workflow, puis
   `git push --delete origin vX.Y.Z` et supprimer la release brouillon.
+
+## Dépannage
+
+Pannes déjà rencontrées, avec leur remède. Une relance se fait depuis la page du workflow
+(*Re-run failed jobs*) ou avec `gh run rerun <id> --failed`.
+
+- **« Install dist » échoue : `curl: (22) The requested URL returned error: 618`** (job `plan`
+  du workflow Release, sur une PR ou sur un tag).
+  - **Cause probable** : GitHub refuse par moments le téléchargement anonyme de l'installateur
+    de cargo-dist depuis les machines partagées d'Actions. C'est apparu le 2026-11-30 au soir
+    (3 fois sur 3 PR), jamais avant, sans incident déclaré sur githubstatus.com.
+  - **Remède** : relancer le job, ce qui a suffi à chaque fois.
+  - `release.yml` est généré par cargo-dist et aucune option ne modifie cette étape. Si le
+    problème persiste plusieurs jours, deux pistes :
+    - `pr-run-mode = "skip"` dans `dist-workspace.toml` : plus de plan sur les PR ;
+    - `allow-dirty = ["ci"]` pour ajouter des nouvelles tentatives à la main. La
+      documentation de cargo-dist le déconseille, car le fichier ne serait plus mis à jour.
+- **Release sans archives ni installateurs** : les jobs `build-*` sont sautés et le journal du
+  `plan` contient « Skip output 'val' since it may contain secret » (v0.2.0).
+  - **Cause** : un texte des notes de version, par exemple « Bearer » suivi d'un mot, est
+    masqué comme un secret par GitHub. La sortie du plan, qui contient ces notes, est alors
+    supprimée.
+  - **Prévention** : `node scripts/release.mjs check vX.Y.Z` refuse désormais ce texte, avant
+    le tag et dans Release delivery.
+  - **Remède** : si la release est déjà partie, publier un correctif, puisqu'un numéro ne se
+    réutilise pas.
+- **Un job de Release delivery a échoué** :
+  - si le workflow n'a pas changé, relancer seulement ce job ;
+  - si le workflow a été corrigé depuis, une relance reprendrait l'ancienne version du fichier.
+    Pour le paquet Python, utiliser alors
+    `gh workflow run release-delivery.yml -f tag=vX.Y.Z -f python_only=true` après la fusion
+    du correctif (v0.3.0). Ce mode ne reconstruit pas les binaires et ne republie ni l'image
+    ni npm.
+- **npm ou PyPI a déjà publié le numéro** : ces registres refusent de republier une version,
+  même après dépublication. On ne refait donc jamais un numéro déjà publié : on publie un
+  correctif `vX.Y.(Z+1)` (v0.2.0).
