@@ -45,15 +45,18 @@ millisecondes d'un modèle.
 ## 3. Lancer buNtu sans serveur à gérer
 
 - [x] **Node** : `npx @buntuu/cli` télécharge le binaire signé et le lance (T1.25, v0.1.3).
-- [ ] **Python : choisir le nom du paquet.** `buntu` est déjà pris sur PyPI (fournisseur OAuth,
-  vérifié le 2026-11-30) ; `buntu-cli` et `buntuu` sont libres. À trancher avec T0.1 (nom du
-  projet).
-- [ ] **Python : paquet qui embarque le binaire.**
-  - roues par plateforme, comme `ruff` et `uv` ;
-  - publication par la CI avec la publication de confiance PyPI, sans jeton stocké ;
-  - version alignée sur les autres (`release.mjs`).
-- [ ] **Python : `serve()`**, qui démarre buNtu sur un port libre, attend `/ready`, rend
-  `base_url` et l'arrête à la sortie. Test : un appel du SDK `openai` à travers `serve()`.
+- [x] **Python : nom du paquet `buntuu`** (décidé le 2026-11-30, comme l'organisation npm ;
+  `buntu` est déjà pris sur PyPI par un fournisseur OAuth).
+- [x] **Python : paquet qui embarque le binaire** (`python/`, 2026-11-30) :
+  - roues par plateforme, construites depuis les binaires signés de la release (sommes
+    vérifiées), sans recompilation ;
+  - version tirée du tag (PEP 440 pour les pré-releases) ;
+  - publication par le job `pypi` de `release-delivery.yml`, avec la publication de confiance
+    PyPI, sans jeton stocké.
+- [x] **Python : `serve()`** (2026-11-30) : démarre buNtu sur un port libre, attend `/ready`,
+  rend `base_url` et l'arrête à la sortie. Testé en CI avec un appel du SDK `openai`.
+- [ ] **Python : première publication sur PyPI**, à la prochaine release. Prérequis : déclarer
+  l'éditeur en attente sur pypi.org ([procédure](release.md)).
 - [ ] **Node** : même fonction `serve()` exposée par `@buntuu/cli`, pour les tests et les
   scripts.
 - [ ] À la demande des utilisateurs seulement : Homebrew, Scoop ou winget ; crates.io après la
@@ -76,6 +79,7 @@ console.
 
 1. ~~ADR-0010 et fermeture de la question du cahier~~ : fait le 2026-11-30.
 2. ~~Go dans le job `sdk`~~ : fait le 2026-11-30.
-3. Nom du paquet Python, puis paquet et `serve()` : c'est le gain d'adoption le plus fort.
+3. ~~Nom du paquet Python, puis paquet et `serve()`~~ : faits le 2026-11-30 ; reste la
+   première publication sur PyPI.
 4. SDK d'administration TypeScript puis Python (T4.4, phase 4).
 5. Le reste à la demande.

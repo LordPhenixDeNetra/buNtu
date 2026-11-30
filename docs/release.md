@@ -48,6 +48,19 @@ Un tag `vX.Y.Z` poussé sur GitHub déclenche :
    ([doc npm](https://docs.npmjs.com/trusted-publishers)). Le secret `NPM_TOKEN` n'est plus
    utilisé.
 
+   Paquet Python `buntuu` ([ADR-0010](adr/0010-no-ffi.md)) : quatre roues (Linux x86-64 et
+   ARM64, macOS ARM64, Windows x86-64) construites par `python/build_wheels.py` à partir des
+   binaires signés de la release (sommes vérifiées), puis publiées sur PyPI par publication de
+   confiance. Une pré-release `X.Y.Z-rc.N` devient `X.Y.ZrcN` (PEP 440) et n'est installée
+   qu'avec `pip install --pre`.
+
+   Prérequis PyPI (une seule fois) : sur pypi.org, *Your account* → *Publishing* → *Add a new
+   pending publisher* : projet `buntuu`, propriétaire `LordPhenixDeNetra`, dépôt `buNtu`,
+   workflow `release-delivery.yml`, environnement `pypi`
+   ([doc PyPI](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)).
+   Un éditeur en attente ne réserve pas le nom : le projet n'existe qu'après la première
+   publication.
+
 crates.io n'est **pas** publié pour l'instant (décision du 2026-11-08 : un nom publié ne se
 libère pas, on attend la validation du nom, T0.1).
 
@@ -89,6 +102,7 @@ git push origin vX.Y.Z
 - [ ] Release GitHub : 5 archives, sommes `.sha256` et leurs signatures `.sigstore.json`.
 - [ ] `docker run --rm ghcr.io/lordphenixdenetra/buntu:X.Y.Z --version`.
 - [ ] `npx @buntuu/cli@X.Y.Z --version` (si le lanceur npm est publié).
+- [ ] `pip install buntuu==X.Y.Z` puis `buntu --version` (paquet Python).
 - [ ] `docs/status.md` : ligne de la release dans l'historique.
 
 ## Correctif et retrait
