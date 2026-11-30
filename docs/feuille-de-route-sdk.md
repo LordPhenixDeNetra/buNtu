@@ -58,8 +58,9 @@ millisecondes d'un modèle.
   rend `base_url` et l'arrête à la sortie. Testé en CI avec un appel du SDK `openai`.
 - [x] **Python : première publication sur PyPI** : `buntuu` 0.3.0 (2026-11-30), vérifié par
   `pip install buntuu==0.3.0` puis `serve()` sous Windows et Linux.
-- [ ] **Node** : même fonction `serve()` exposée par `@buntuu/cli`, pour les tests et les
-  scripts.
+- [x] **Node : `serve()`** exposé par `@buntuu/cli` (2026-11-30), même contrat qu'en Python ;
+  testé en CI contre le vrai binaire (`npx/test/serve.test.mjs`). Publié à la prochaine
+  release.
 - [ ] À la demande des utilisateurs seulement : Homebrew, Scoop ou winget ; crates.io après la
   validation du nom (T0.1). Docker et les installateurs shell et PowerShell couvrent déjà tous
   les langages.

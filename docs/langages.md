@@ -96,6 +96,26 @@ const completion = await client.chat.completions.create({
 console.log(completion.choices[0].message.content);
 ```
 
+### TypeScript / JavaScript, sans serveur à gérer
+
+Le paquet npm `@buntuu/cli` exporte `serve()` : il télécharge le binaire signé (somme SHA-256
+vérifiée), le démarre sur un port libre et l'arrête avec `stop()` ([ADR-0010](adr/0010-no-ffi.md)).
+Disponible à partir de la première release qui le publie.
+
+```ts
+import { serve } from '@buntuu/cli';
+import OpenAI from 'openai';
+
+const gateway = await serve({ config: 'buntu.toml' });
+const client = new OpenAI({ baseURL: `${gateway.baseUrl}/v1`, apiKey: 'local' });
+const completion = await client.chat.completions.create({
+  model: 'chat',
+  messages: [{ role: 'user', content: 'Bonjour' }],
+});
+console.log(completion.choices[0].message.content);
+await gateway.stop();
+```
+
 ## Go
 
 ```sh
