@@ -6,6 +6,51 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 le [versionnage sémantique](https://semver.org/lang/fr/) (avant 1.0, une mineure peut casser :
 voir `docs/release.md`).
 
+## [0.3.0] - 2026-11-30
+
+buNtu depuis Python sans serveur à gérer, et compatibilité Go vérifiée en continu.
+
+### À noter
+
+- **Paquet Python `buntuu`** : `pip install buntuu` installe le binaire signé de la release ;
+  `buntuu.serve()` le démarre sur un port libre et l'arrête à la sortie. Plateformes : Linux
+  x86-64 et ARM64, macOS ARM64, Windows x86-64 (`docs/langages.md`).
+- **SDK officiel OpenAI pour Go** vérifié à chaque PR, comme Python et TypeScript.
+- **Décision** : pas de mode bibliothèque C/FFI ; buNtu reste un binaire séparé joint en HTTP
+  (ADR-0010).
+- **Écart à la procédure** : la campagne de benchmark exigée avant une mineure
+  (`docs/release.md`) n'a pas été faite pour cette version, sur décision du mainteneur. Le
+  code de la passerelle n'a pas changé depuis la v0.2.1.
+
+### Nouveautés
+
+- **python** : Add the buntuu package that embeds and starts the binary
+
+### Corrections
+
+- **sdk** : Never reuse cached Go test results
+
+### Documentation
+
+- Record release v0.2.1
+- Call buNtu from any language and track the SDK roadmap
+- **adr** : ADR-0010 no C/FFI library mode, a separate binary over HTTP
+- **python** : Document the buntuu package and its PyPI prerequisite
+
+### Tests
+
+- **sdk** : Check the official OpenAI Go SDK against buNtu in CI
+
+### Maintenance
+
+- **sdk** : Run the buntuu package tests against the built binary
+- **release** : Publish the buntuu wheels to PyPI
+
+### Contributeurs
+
+- @LordPhenixDeNetra
+- @NetraDevLPDN
+
 ## [0.2.1] - 2026-11-26
 
 Correctif de livraison de la v0.2.0 : même code, avec cette fois les archives et les
