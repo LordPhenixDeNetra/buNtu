@@ -19,6 +19,8 @@ const required = [
   "docs/quickstart.md",
   "docs/config-reference.md",
   "docs/faq-errors.md",
+  "docs/langages.md",
+  "docs/feuille-de-route-sdk.md",
   "docs/providers/openai.md",
   "docs/providers/anthropic.md",
   "docs/providers/gemini.md",

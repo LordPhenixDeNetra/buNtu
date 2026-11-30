@@ -1,0 +1,185 @@
+# Appeler buNtu depuis n'importe quel langage
+
+buNtu parle le protocole d'OpenAI (`/v1/chat/completions`, `/v1/embeddings`, `/v1/models`) et
+celui d'Anthropic (`/anthropic/v1/messages`). **Il n'y a pas de SDK buNtu à installer** : on
+garde le SDK officiel du langage et on change seulement l'adresse de base (objectif O6 du
+cahier, « remplacement direct »).
+
+Les exemples supposent une passerelle sur `http://127.0.0.1:8080` et une route `chat`
+([démarrage rapide](quickstart.md)). `model` est un **alias de route** : buNtu choisit la cible
+(OpenAI, Anthropic, Gemini, Ollama…) et applique la chaîne de repli. Les clés des fournisseurs
+restent dans buNtu ; la clé passée par le client n'est pas encore vérifiée (clés virtuelles à
+venir), une valeur quelconque convient.
+
+| Langage | SDK | Vérifié en CI |
+| --- | --- | --- |
+| Python | `openai`, `anthropic` (officiels) | oui (job `sdk`) |
+| TypeScript / JavaScript | `openai` (officiel) | oui (job `sdk`) |
+| Go | `github.com/openai/openai-go/v3` (officiel) | non |
+| Java / Kotlin | `com.openai:openai-java` (officiel) | non |
+| C# / .NET | `OpenAI` (officiel) | non |
+| Tout autre langage | HTTP + JSON | — |
+
+Le suivi des langages et des SDK est dans la [feuille de route SDK](feuille-de-route-sdk.md).
+
+## Python
+
+```sh
+pip install openai
+```
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="local")
+completion = client.chat.completions.create(
+    model="chat",
+    messages=[{"role": "user", "content": "Bonjour"}],
+)
+print(completion.choices[0].message.content)
+```
+
+Avec le SDK Anthropic, l'adresse de base est `/anthropic` :
+
+```python
+from anthropic import Anthropic
+
+client = Anthropic(base_url="http://127.0.0.1:8080/anthropic", api_key="local")
+message = client.messages.create(
+    model="chat",
+    max_tokens=256,
+    messages=[{"role": "user", "content": "Bonjour"}],
+)
+print(message.content[0].text)
+```
+
+## TypeScript / JavaScript
+
+```sh
+npm install openai
+```
+
+```ts
+import OpenAI from 'openai';
+
+const client = new OpenAI({ baseURL: 'http://127.0.0.1:8080/v1', apiKey: 'local' });
+const completion = await client.chat.completions.create({
+  model: 'chat',
+  messages: [{ role: 'user', content: 'Bonjour' }],
+});
+console.log(completion.choices[0].message.content);
+```
+
+## Go
+
+```sh
+go get github.com/openai/openai-go/v3
+```
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/option"
+)
+
+func main() {
+	client := openai.NewClient(
+		option.WithBaseURL("http://127.0.0.1:8080/v1"),
+		option.WithAPIKey("local"),
+	)
+	completion, err := client.Chat.Completions.New(context.TODO(), openai.ChatCompletionNewParams{
+		Model: "chat", // alias de route buNtu (le type du SDK est une chaîne)
+		Messages: []openai.ChatCompletionMessageParamUnion{
+			openai.UserMessage("Bonjour"),
+		},
+	})
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(completion.Choices[0].Message.Content)
+}
+```
+
+## Java
+
+```xml
+<dependency>
+  <groupId>com.openai</groupId>
+  <artifactId>openai-java</artifactId>
+  <version>4.114.0</version>
+</dependency>
+```
+
+```java
+import com.openai.client.OpenAIClient;
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.models.chat.completions.ChatCompletion;
+import com.openai.models.chat.completions.ChatCompletionCreateParams;
+
+OpenAIClient client = OpenAIOkHttpClient.builder()
+    .baseUrl("http://127.0.0.1:8080/v1")
+    .apiKey("local")
+    .build();
+
+ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
+    .model("chat") // alias de route buNtu
+    .addUserMessage("Bonjour")
+    .build();
+ChatCompletion completion = client.chat().completions().create(params);
+
+completion.choices().stream()
+    .flatMap(choice -> choice.message().content().stream())
+    .forEach(System.out::println);
+```
+
+## C# / .NET
+
+```sh
+dotnet add package OpenAI
+```
+
+```csharp
+using System.ClientModel;
+using OpenAI;
+using OpenAI.Chat;
+
+ChatClient client = new(
+    model: "chat", // alias de route buNtu
+    credential: new ApiKeyCredential("local"),
+    options: new OpenAIClientOptions { Endpoint = new Uri("http://127.0.0.1:8080/v1") });
+
+ChatCompletion completion = client.CompleteChat("Bonjour");
+Console.WriteLine(completion.Content[0].Text);
+```
+
+## Tout autre langage (HTTP)
+
+PHP, Ruby, Rust, Swift, Dart, Kotlin, Elixir… : un client HTTP suffit. La requête et la
+réponse sont celles d'OpenAI.
+
+```sh
+curl -s http://127.0.0.1:8080/v1/chat/completions \
+  -H 'content-type: application/json' \
+  -d '{"model": "chat", "messages": [{"role": "user", "content": "Bonjour"}]}'
+```
+
+Ajouter `"stream": true` renvoie la réponse en flux SSE, au même format qu'OpenAI.
+
+## Erreurs
+
+Les erreurs ont la forme OpenAI `{"error": {"message", "type", "code"}}`. Testez `error.code`,
+qui est stable ; le texte de `message` peut changer ([erreurs et dépannage](faq-errors.md)).
+
+## Sources
+
+SDK officiels consultés le 2026-11-30 :
+
+- Go : <https://github.com/openai/openai-go> (`option.WithBaseURL`, `shared.ChatModel` est une
+  chaîne) ;
+- Java : <https://github.com/openai/openai-java> (`baseUrl`, `ChatCompletionCreateParams.Builder.model(String)`) ;
+- .NET : <https://github.com/openai/openai-dotnet> (`OpenAIClientOptions.Endpoint`).

@@ -22,6 +22,9 @@ dans la PR.
 en attente de la réponse de Canonical, de la recherche TMview (USPTO faite le 2026-11-25 : aucune marque « BUNTU » en classes 9/42) et des réservations. Ensuite : la **phase 2** (fiches à rédiger au début de l'epic,
 guide §11).
 
+En parallèle : [feuille de route SDK et langages](feuille-de-route-sdk.md) (décision sur le mode
+bibliothèque, paquet Python, SDK d'administration T4.4), suivie par cases à cocher.
+
 ## Phase 0 — Fondations (15 j)
 
 | ID | Tâche | Statut | PR | Date | Preuve |
