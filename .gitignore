@@ -48,3 +48,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Python (paquet `buntuu`, tests SDK)
+__pycache__/
+.pytest_cache/
