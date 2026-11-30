@@ -37,6 +37,6 @@ export BUNTU_BASE_URL=http://127.0.0.1:19000
 python -m pytest tests/sdk/python -q
 # Paquet Python `buntuu` (ADR-0010) : roues et `serve()` contre le binaire construit ci-dessus.
 BUNTUU_BINARY=./target/release/buntu BUNTUU_MOCK_URL=http://127.0.0.1:19001 python -m pytest python/tests -q
-(cd tests/sdk/ts && npm install --silent && node test_gateway.mjs)
+(cd tests/sdk/ts && npm install --silent && node test_gateway.mjs && node test_anthropic.mjs)
 # `-count=1` : jamais de résultat en cache, les tests appellent une passerelle externe.
 (cd tests/sdk/go && go test -count=1 ./...)
