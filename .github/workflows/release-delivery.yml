@@ -17,6 +17,11 @@ on:
         description: "Release tag to deliver (e.g. v0.0.1-rc.1)"
         required: true
         type: string
+      python_only:
+        description: "Only (re)publish the Python package for an existing release"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,7 +38,7 @@ jobs:
     name: container (linux/amd64, linux/arm64)
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    if: ${{ !inputs.python_only && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -111,7 +116,7 @@ jobs:
     name: raw binaries + signatures (${{ matrix.target }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    if: ${{ !inputs.python_only && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')) }}
     strategy:
       fail-fast: false
       matrix:
@@ -224,7 +229,10 @@ jobs:
     needs: [binaries]
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    if: >-
+      ${{ always() && !cancelled()
+      && (needs.binaries.result == 'success' || (inputs.python_only && needs.binaries.result == 'skipped'))
+      && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')) }}
     # Paquet `buntuu` (ADR-0010) : roues construites à partir des binaires signés de la release,
     # sans recompilation. Publication de confiance PyPI (OIDC) : aucun jeton stocké. Prérequis
     # côté PyPI (une fois) : éditeur « en attente » pour le projet `buntuu`, ce dépôt, ce fichier
@@ -251,9 +259,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
         run: |
-          for asset in buntu-x86_64-unknown-linux-musl buntu-aarch64-unknown-linux-musl \n                       buntu-aarch64-apple-darwin buntu-x86_64-pc-windows-msvc.exe; do
+          assets=(
+            buntu-x86_64-unknown-linux-musl
+            buntu-aarch64-unknown-linux-musl
+            buntu-aarch64-apple-darwin
+            buntu-x86_64-pc-windows-msvc.exe
+          )
+          for asset in "${assets[@]}"; do
             gh release download "$RELEASE_TAG" --dir dist-bin --pattern "$asset" --pattern "$asset.sha256"
           done
+          ls -l dist-bin
 
       - name: Build the wheels (checksums verified)
         run: python python/build_wheels.py --version "${{ inputs.tag || github.event.workflow_run.head_branch }}" --binaries dist-bin --out dist
