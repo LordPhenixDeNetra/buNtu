@@ -55,8 +55,8 @@ millisecondes d'un modèle.
     PyPI, sans jeton stocké.
 - [x] **Python : `serve()`** (2026-11-30) : démarre buNtu sur un port libre, attend `/ready`,
   rend `base_url` et l'arrête à la sortie. Testé en CI avec un appel du SDK `openai`.
-- [ ] **Python : première publication sur PyPI**, à la prochaine release. Prérequis : déclarer
-  l'éditeur en attente sur pypi.org ([procédure](release.md)).
+- [x] **Python : première publication sur PyPI** : `buntuu` 0.3.0 (2026-11-30), vérifié par
+  `pip install buntuu==0.3.0` puis `serve()` sous Windows et Linux.
 - [ ] **Node** : même fonction `serve()` exposée par `@buntuu/cli`, pour les tests et les
   scripts.
 - [ ] À la demande des utilisateurs seulement : Homebrew, Scoop ou winget ; crates.io après la
@@ -79,7 +79,6 @@ console.
 
 1. ~~ADR-0010 et fermeture de la question du cahier~~ : fait le 2026-11-30.
 2. ~~Go dans le job `sdk`~~ : fait le 2026-11-30.
-3. ~~Nom du paquet Python, puis paquet et `serve()`~~ : faits le 2026-11-30 ; reste la
-   première publication sur PyPI.
+3. ~~Nom du paquet Python, paquet, `serve()` et publication sur PyPI~~ : faits le 2026-11-30.
 4. SDK d'administration TypeScript puis Python (T4.4, phase 4).
 5. Le reste à la demande.
