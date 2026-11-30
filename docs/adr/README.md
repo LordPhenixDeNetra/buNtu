@@ -16,6 +16,7 @@ contexte, décision, alternatives écartées, conséquences, date, statut.
 | [0007](0007-license.md) | Licence Apache 2.0 et DCO | T0.6 | accepté |
 | [0008](0008-config-source.md) | Configuration : trois sources, un seul modèle | revue 2026-11-05 | accepté |
 | [0009](0009-versions.md) | Gestion des versions : script + git-cliff | v0.1.0 | accepté |
+| [0010](0010-no-ffi.md) | Pas de mode bibliothèque C/FFI : binaire séparé, joint en HTTP | annexe C, FR-EXT-5 | accepté |
 
 ## Conventions
 
