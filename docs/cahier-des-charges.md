@@ -776,4 +776,6 @@ fallbacks = ["openai/gpt-4o-mini", "anthropic/claude-haiku"]
 - **Annexe C — Questions ouvertes :**
   - Nom définitif après la recherche de marques (T0.1).
   - SvelteKit ou Leptos (UI en Rust) : à trancher par un prototype d'une journée en phase 0.
-  - Faut-il un mode « bibliothèque C/FFI » pour Python et Node, ou les SDK HTTP suffisent-ils ?
+  - ~~Faut-il un mode « bibliothèque C/FFI » pour Python et Node, ou les SDK HTTP suffisent-ils ?~~
+    Tranché le 2026-11-30 : pas de mode bibliothèque, binaire séparé joint en HTTP
+    ([ADR-0010](adr/0010-no-ffi.md)).

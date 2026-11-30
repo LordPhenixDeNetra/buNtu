@@ -21,12 +21,12 @@ millisecondes d'un modèle.
   - lourde matrice de paquets natifs ;
   - cohabitation avec le GIL de Python et la boucle de Node ;
   - secrets copiés dans chaque application.
-- [ ] **ADR-0010 « Pas de mode bibliothèque FFI »**, avec les raisons, l'alternative et les
+- [x] **[ADR-0010](adr/0010-no-ffi.md) « Pas de mode bibliothèque FFI »** (2026-11-30), avec les raisons, l'alternative et les
   critères de réouverture. Réouverture seulement sur demande mesurée, par exemple un
   environnement qui ne peut pas lancer de sous-processus. Le cas échéant : PyO3 et napi-rs sur
   `buntu-core` seul, sans interface C.
-- [ ] Fermer la question ouverte du [cahier des charges](cahier-des-charges.md) en renvoyant
-  vers l'ADR.
+- [x] Question ouverte du [cahier des charges](cahier-des-charges.md) (annexe C) fermée, avec
+  renvoi vers l'ADR (2026-11-30).
 
 ## 2. Appeler les modèles depuis n'importe quel langage
 
@@ -73,7 +73,7 @@ console.
 
 ## Ordre conseillé
 
-1. ADR-0010 et fermeture de la question du cahier : quelques heures, cela fixe le cap.
+1. ~~ADR-0010 et fermeture de la question du cahier~~ : fait le 2026-11-30.
 2. Go dans le job `sdk` : la promesse « tout langage » devient vérifiée.
 3. Nom du paquet Python, puis paquet et `serve()` : c'est le gain d'adoption le plus fort.
 4. SDK d'administration TypeScript puis Python (T4.4, phase 4).
