@@ -100,6 +100,8 @@ Pour construire l'image vous-même, depuis la racine du dépôt :
 - [Référence de configuration générée](config-reference.md)
 - [Guides fournisseurs](providers/openai.md) : OpenAI, Anthropic, Gemini, Ollama, compatible.
 - [Erreurs et dépannage](faq-errors.md)
+- [Appeler buNtu depuis n'importe quel langage](langages.md) : Python, TypeScript, Go, Java,
+  C#, HTTP.
 - Console web : `http://127.0.0.1:8080/` (fournisseurs, routes, journal des requêtes).
 
 ## Accès à l'administration
