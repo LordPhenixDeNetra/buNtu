@@ -53,6 +53,32 @@ message = client.messages.create(
 print(message.content[0].text)
 ```
 
+### Python, sans serveur à gérer
+
+Le paquet `buntuu` embarque le binaire buNtu et le lance pour vous, en arrière-plan, sur un
+port libre ; il l'arrête à la sortie du bloc `with` ([ADR-0010](adr/0010-no-ffi.md)).
+Disponible à partir de la première release qui le publie.
+
+```sh
+pip install buntuu openai
+```
+
+```python
+import buntuu
+from openai import OpenAI
+
+with buntuu.serve(config="buntu.toml") as gateway:
+    client = OpenAI(base_url=gateway.base_url + "/v1", api_key="local")
+    completion = client.chat.completions.create(
+        model="chat",
+        messages=[{"role": "user", "content": "Bonjour"}],
+    )
+    print(completion.choices[0].message.content)
+```
+
+La commande `buntu` (ou `python -m buntuu`) lance aussi le binaire directement. Pour un serveur
+partagé, remplacez `gateway.base_url` par son adresse : le reste du code ne change pas.
+
 ## TypeScript / JavaScript
 
 ```sh
