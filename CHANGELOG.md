@@ -6,6 +6,52 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 le [versionnage sémantique](https://semver.org/lang/fr/) (avant 1.0, une mineure peut casser :
 voir `docs/release.md`).
 
+## [0.4.0] - 2026-11-30
+
+buNtu depuis Node sans serveur à gérer, comme en Python depuis la v0.3.0.
+
+### À noter
+
+- **`serve()` pour Node** : `import { serve } from "@buntuu/cli"` démarre buNtu sur un port
+  libre (binaire téléchargé et vérifié par SHA-256) et `stop()` l'arrête. Même contrat que
+  `buntuu.serve()` en Python. La commande `npx @buntuu/cli` ne change pas.
+- **SDK Anthropic TypeScript** vérifié à chaque PR, en plus du SDK Python.
+- **Livraison** : le paquet Python peut être republié seul pour une release existante
+  (`python_only`) ; nouvelle rubrique de dépannage dans `docs/release.md`.
+- **Écart à la procédure** : la campagne de benchmark exigée avant une mineure
+  (`docs/release.md`) n'a pas été faite, sur décision du mainteneur. Le code de la passerelle
+  n'a pas changé depuis la v0.3.0.
+
+### Nouveautés
+
+- **npx** : Add serve() to start buNtu from Node
+
+### Corrections
+
+- **release** : Download every binary in the PyPI job and allow a Python-only run
+
+### Documentation
+
+- Record release v0.3.0
+- **sdk** : Tick the first PyPI publication
+- **sdk** : Mark the Anthropic TypeScript SDK as checked in CI
+- **release** : Add a troubleshooting section
+- **npx** : Document serve() for Node
+
+### Tests
+
+- **sdk** : Add Anthropic TypeScript SDK proofs
+
+### Maintenance
+
+- **sdk** : Run the Anthropic TypeScript proofs in the sdk job
+- **sdk** : Run the Node serve() tests against the built binary
+
+### Contributeurs
+
+- @LordPhenixDeNetra
+- @NetraDevLPDN
+
 ## [0.3.0] - 2026-11-30
 
 buNtu depuis Python sans serveur à gérer, et compatibilité Go vérifiée en continu.

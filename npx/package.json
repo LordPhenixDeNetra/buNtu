@@ -1,6 +1,6 @@
 {
   "name": "@buntuu/cli",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Lanceur de la passerelle IA buNtu : npx (binaire natif vérifié par SHA-256) et serve() pour la démarrer depuis Node.",
   "license": "Apache-2.0",
   "repository": {
