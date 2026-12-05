@@ -119,6 +119,7 @@ publics (release GitHub, `ghcr.io/lordphenixdenetra/buntu`, `npx @buntuu/cli`).
 | v0.2.1 | 2026-11-26 | #64 | **complète** : archives et installateurs des 4 plateformes, sommes et signatures, image amd64 + arm64 (`latest`), `npx @buntuu/cli@0.2.1` (`latest`) ; même code que v0.2.0 |
 | v0.3.0 | 2026-11-30 | #71, #72 | **complète** : archives et installateurs, image amd64 + arm64, `npx @buntuu/cli@0.3.0`, et premier paquet Python `pip install buntuu==0.3.0` (4 roues, publication de confiance PyPI). Le job `pypi` a d'abord échoué (boucle de téléchargement fautive, corrigée par #72), puis a été relancé seul (`python_only`) |
 | v0.4.0 | 2026-12-01 | #77 | **complète du premier coup** : archives et installateurs, image amd64 + arm64, `npx @buntuu/cli@0.4.0` avec `serve()` pour Node, `pip install buntuu==0.4.0` ; `serve()` vérifié depuis npm et PyPI |
+| v0.5.0 | 2026-12-05 | #81 | **complète du premier coup**, jalon MVP : point d'entrée natif Google GenAI ; archives et installateurs, image amd64 + arm64 (`latest`), `npx @buntuu/cli@0.5.0`, `pip install buntuu==0.5.0` ; `serve()` vérifié depuis PyPI |
 
 ## Historique des fusions
 
