@@ -256,7 +256,7 @@ fn parse_image(source: &Value) -> Result<ImageSource, GatewayError> {
             url: text_of(source.get("url")),
         }),
         other => Err(invalid(format!(
-            "source d'image Anthropic inconnue : {other:?}"
+            "unknown Anthropic image source: {other:?}"
         ))),
     }
 }
