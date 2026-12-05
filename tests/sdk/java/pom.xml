@@ -36,6 +36,10 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.5.2</version>
+        <configuration>
+          <!-- Aucun test trouvé = échec : un `mvn -q test` vert prouve que les tests ont tourné. -->
+          <failIfNoTests>true</failIfNoTests>
+        </configuration>
       </plugin>
     </plugins>
   </build>

@@ -42,5 +42,5 @@ BUNTUU_BINARY=./target/release/buntu BUNTUU_MOCK_URL=http://127.0.0.1:19001 pyth
 (cd tests/sdk/ts && npm install --silent && node test_gateway.mjs && node test_anthropic.mjs)
 # `-count=1` : jamais de résultat en cache, les tests appellent une passerelle externe.
 (cd tests/sdk/go && go test -count=1 ./...)
-(cd tests/sdk/java && mvn -q -B test)
+(cd tests/sdk/java && mvn -q -B test && echo "SDK Java : OK")
 (cd tests/sdk/dotnet && dotnet run)
