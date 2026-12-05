@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",
+    "@google/genai": "^3.7.0",
     "openai": "^6.0.0"
   }
 }

@@ -125,7 +125,7 @@ jobs:
         working-directory: ui
       - run: npm run build
         working-directory: ui
-      - run: pip install openai anthropic pytest
+      - run: pip install openai anthropic google-genai pytest
       - run: bash tests/sdk/run.sh
 
   docs:
