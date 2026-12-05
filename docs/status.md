@@ -99,6 +99,10 @@ Le détail des tâches des phases 2 à 4 reste dans le cahier des charges. Chaqu
 ajoutée à ce tableau au début de l'epic, en même temps que la rédaction de ses fiches
 (guide §11).
 
+Avancée hors phase, à la demande du mainteneur : **T3.19 (partie GenAI)**, point d'entrée natif
+`/genai/{v1,v1beta}/models/...`, fait le 2026-12-05 ; SDK Google Python et TypeScript vérifiés en
+CI. Reste Bedrock.
+
 ## Releases publiées
 
 Procédure : [docs/release.md](release.md). Chaque release est vérifiée depuis les registres
