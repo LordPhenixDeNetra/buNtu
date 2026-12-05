@@ -1,7 +1,7 @@
 """Preuves SDK Google GenAI (Python) contre buNtu (T3.19, FR-API-4).
 
 Le SDK officiel `google-genai` est utilisé sans modification : seule l'URL de base change
-(`/genai`) ; il y ajoute `/v1beta/models/<modèle>:generateContent`. La cible peut être
+(`/genai`) ; il y ajoute `/v1/models/<modèle>:generateContent` (SDK 3.x). La cible peut être
 n'importe quel fournisseur : la réponse est rendue au format Gemini.
 Source : https://github.com/googleapis/python-genai (consultée le 2026-12-05).
 """
