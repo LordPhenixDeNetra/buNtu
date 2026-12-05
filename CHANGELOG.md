@@ -6,6 +6,56 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 le [versionnage sémantique](https://semver.org/lang/fr/) (avant 1.0, une mineure peut casser :
 voir `docs/release.md`).
 
+## [0.5.0] - 2026-12-05
+
+Jalon MVP (cahier §14) : toutes les tâches de la phase 1 sont livrées. buNtu parle désormais
+les trois grands protocoles : OpenAI, Anthropic et Google GenAI.
+
+### À noter
+
+- **Point d'entrée natif Google GenAI** : `POST /genai/{v1,v1beta}/models/<modèle>:generateContent`
+  et `:streamGenerateContent`. Les SDK officiels `google-genai` (Python) et `@google/genai`
+  (TypeScript) fonctionnent en changeant seulement leur URL de base
+  (`http://127.0.0.1:8080/genai`). Le modèle reste un alias de route ou une cible
+  `fournisseur/modèle` : la requête peut partir vers n'importe quel fournisseur, et la réponse
+  revient au format Gemini. Voir `docs/langages.md`.
+- **SDK vérifiés à chaque PR** : OpenAI en Python, TypeScript, Go, Java et .NET ; Anthropic en
+  Python et TypeScript ; Google GenAI en Python et TypeScript.
+- **Écart à la procédure** : la campagne de benchmark exigée avant une mineure
+  (`docs/release.md`) n'a pas été refaite, comme pour la v0.4.0. La passerelle gagne une
+  route ; les chemins existants n'ont pas changé.
+
+### Nouveautés
+
+- **gateway** : Add the native Google GenAI endpoint
+
+### Corrections
+
+- **gateway** : Translate two error messages left in French
+
+### Documentation
+
+- Record release v0.4.0
+- **sdk** : Mark Java and .NET as checked in CI
+- Document the Google GenAI endpoint and track T3.19
+
+### Tests
+
+- **sdk** : Add Java proofs with the official OpenAI SDK
+- **sdk** : Add .NET proofs with the official OpenAI SDK
+- **sdk** : Fail the Java proofs when no test runs
+- **gateway** : Cover the GenAI endpoint and its journalling
+- **sdk** : Check the official Google GenAI SDKs against buNtu in CI
+
+### Maintenance
+
+- **sdk** : Run the Java and .NET SDK proofs
+
+### Contributeurs
+
+- @LordPhenixDeNetra
+- @NetraDevLPDN
+
 ## [0.4.0] - 2026-11-30
 
 buNtu depuis Node sans serveur à gérer, comme en Python depuis la v0.3.0.
