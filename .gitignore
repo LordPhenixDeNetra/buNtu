@@ -52,3 +52,8 @@ Thumbs.db
 # Python (paquet `buntuu`, tests SDK)
 __pycache__/
 .pytest_cache/
+
+# Tests SDK Java et .NET (artefacts de compilation)
+/tests/sdk/java/target/
+/tests/sdk/dotnet/bin/
+/tests/sdk/dotnet/obj/

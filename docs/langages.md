@@ -16,8 +16,8 @@ venir), une valeur quelconque convient.
 | Python | `openai`, `anthropic` (officiels) | oui (job `sdk`) |
 | TypeScript / JavaScript | `openai`, `@anthropic-ai/sdk` (officiels) | oui (job `sdk`) |
 | Go | `github.com/openai/openai-go/v3` (officiel) | oui (job `sdk`) |
-| Java / Kotlin | `com.openai:openai-java` (officiel) | non |
-| C# / .NET | `OpenAI` (officiel) | non |
+| Java / Kotlin | `com.openai:openai-java` (officiel) | oui (job `sdk`) |
+| C# / .NET | `OpenAI` (officiel) | oui (job `sdk`) |
 | Tout autre langage | HTTP + JSON | — |
 
 Le suivi des langages et des SDK est dans la [feuille de route SDK](feuille-de-route-sdk.md).
@@ -157,7 +157,7 @@ func main() {
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>4.114.0</version>
+  <version>4.119.0</version>
 </dependency>
 ```
 
