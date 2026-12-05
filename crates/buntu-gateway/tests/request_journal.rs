@@ -73,6 +73,14 @@ fallbacks = ["mock/fake-model"]
             json!({ "model": "chat", "max_tokens": 8, "messages": messages }),
         ),
         (
+            "/genai/v1beta/models/chat:generateContent",
+            json!({ "contents": [{ "role": "user", "parts": [{ "text": "bonjour" }] }] }),
+        ),
+        (
+            "/genai/v1beta/models/chat:streamGenerateContent?alt=sse",
+            json!({ "contents": [{ "role": "user", "parts": [{ "text": "bonjour" }] }] }),
+        ),
+        (
             "/v1/embeddings",
             json!({ "model": "chat", "input": "bonjour" }),
         ),
@@ -103,7 +111,11 @@ fallbacks = ["mock/fake-model"]
     }
     let mut statuses: Vec<u16> = logs.iter().map(|log| log.status).collect();
     statuses.sort_unstable();
-    assert_eq!(statuses, vec![200, 200, 200, 200, 400], "{logs:?}");
+    assert_eq!(
+        statuses,
+        vec![200, 200, 200, 200, 200, 200, 400],
+        "{logs:?}"
+    );
     let unknown = logs.iter().find(|log| log.status == 400);
     assert_eq!(unknown.map(|log| log.model.as_str()), Some("inconnu"));
     Ok(())

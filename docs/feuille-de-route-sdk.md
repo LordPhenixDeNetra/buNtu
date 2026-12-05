@@ -42,8 +42,9 @@ millisecondes d'un modèle.
   des modèles (`tests/sdk/java`, JUnit 5).
 - [x] SDK OpenAI **.NET** ajouté au job `sdk` (2026-12-05) : mêmes vérifications
   (`tests/sdk/dotnet`).
-- [ ] Point d'entrée natif Google GenAI `/genai/v1beta/...` pour le SDK Google (FR-API-4, priorité
-  S).
+- [x] Point d'entrée natif Google GenAI `/genai/{v1,v1beta}/models/...` (T3.19 partielle, 2026-12-05) :
+  SDK officiels `google-genai` (Python) et `@google/genai` (TypeScript) vérifiés au job `sdk`
+  (FR-API-4).
 
 ## 3. Lancer buNtu sans serveur à gérer
 

@@ -1,7 +1,8 @@
 # Appeler buNtu depuis n'importe quel langage
 
-buNtu parle le protocole d'OpenAI (`/v1/chat/completions`, `/v1/embeddings`, `/v1/models`) et
-celui d'Anthropic (`/anthropic/v1/messages`). **Il n'y a pas de SDK buNtu à installer** : on
+buNtu parle le protocole d'OpenAI (`/v1/chat/completions`, `/v1/embeddings`, `/v1/models`),
+celui d'Anthropic (`/anthropic/v1/messages`) et celui de Google GenAI
+(`/genai/v1/models/<modèle>:generateContent`, aussi en `v1beta`). **Il n'y a pas de SDK buNtu à installer** : on
 garde le SDK officiel du langage et on change seulement l'adresse de base (objectif O6 du
 cahier, « remplacement direct »).
 
@@ -18,6 +19,7 @@ venir), une valeur quelconque convient.
 | Go | `github.com/openai/openai-go/v3` (officiel) | oui (job `sdk`) |
 | Java / Kotlin | `com.openai:openai-java` (officiel) | oui (job `sdk`) |
 | C# / .NET | `OpenAI` (officiel) | oui (job `sdk`) |
+| Python, TypeScript (format Gemini) | `google-genai`, `@google/genai` (officiels) | oui (job `sdk`) |
 | Tout autre langage | HTTP + JSON | — |
 
 Le suivi des langages et des SDK est dans la [feuille de route SDK](feuille-de-route-sdk.md).
@@ -202,6 +204,40 @@ ChatClient client = new(
 ChatCompletion completion = client.CompleteChat("Bonjour");
 Console.WriteLine(completion.Content[0].Text);
 ```
+
+## Google GenAI (format Gemini)
+
+Les SDK officiels Google GenAI fonctionnent en réglant seulement leur URL de base sur
+`http://127.0.0.1:8080/genai` : ils y ajoutent `/v1/models/<modèle>:generateContent` (ou
+`:streamGenerateContent`). `model` reste un alias de route ou une cible
+`fournisseur/modèle` : la requête peut partir vers OpenAI, Anthropic, Ollama…, et la réponse
+revient toujours au format Gemini. Les erreurs suivent le format Google
+(`{"error": {"code", "message", "status"}}`), avec le code stable de buNtu dans
+`details[0].reason`.
+
+```python
+from google import genai
+from google.genai import types
+
+client = genai.Client(
+    api_key="local", http_options=types.HttpOptions(base_url="http://127.0.0.1:8080/genai")
+)
+response = client.models.generate_content(model="chat", contents="Bonjour")
+print(response.text)
+```
+
+```ts
+import { GoogleGenAI } from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: 'local', httpOptions: { baseUrl: 'http://127.0.0.1:8080/genai' } });
+const response = await ai.models.generateContent({ model: 'chat', contents: 'Bonjour' });
+console.log(response.text);
+```
+
+Pris en charge : texte, image (`inlineData`, `fileData`), instruction système, appels et
+réponses de fonctions, `toolConfig`, `generationConfig` (`maxOutputTokens`, `temperature`,
+`topP`, `stopSequences`, réponse JSON). Non pris en charge pour l'instant : `countTokens`,
+`embedContent` et l'API `interactions` (réponse 404 au format Google).
 
 ## Tout autre langage (HTTP)
 

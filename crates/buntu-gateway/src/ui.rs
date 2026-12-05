@@ -4,7 +4,7 @@
 //! `rust-embed` : le binaire release sert l'UI **sans Node installé**. Les fichiers hachés de
 //! `_app/immutable/` reçoivent un cache long ; le reste est en `no-cache` (SPA). Toute route
 //! inconnue renvoie `index.html` pour la navigation côté client, sauf sous les préfixes d'API
-//! (`/v1`, `/admin`, `/anthropic`), qui répondent par une 404 JSON.
+//! (`/v1`, `/admin`, `/anthropic`, `/genai`), qui répondent par une 404 JSON.
 
 use axum::extract::Path;
 use axum::http::{StatusCode, header};
@@ -21,7 +21,7 @@ pub async fn index() -> Response {
 }
 
 /// Préfixes réservés à l'API : jamais de repli SPA (un client recevrait du HTML).
-const API_PREFIXES: &[&str] = &["v1", "admin", "anthropic"];
+const API_PREFIXES: &[&str] = &["v1", "admin", "anthropic", "genai"];
 
 /// Ressource statique ou repli SPA ; 404 JSON sous les préfixes d'API.
 pub async fn asset(Path(path): Path<String>) -> Response {

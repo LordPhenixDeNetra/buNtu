@@ -63,7 +63,7 @@ pub fn body(request: &Request) -> Result<Value, GatewayError> {
     }
     if contents.is_empty() {
         return Err(unsupported(
-            "Gemini exige au moins un message dans `contents`".to_owned(),
+            "Gemini requires at least one message in `contents`".to_owned(),
         ));
     }
     body.insert("contents".to_owned(), Value::Array(contents));

@@ -2,6 +2,7 @@
 //! horodatage et journal des requêtes.
 
 pub mod anthropic;
+pub mod genai;
 pub mod openai;
 
 use std::time::Instant;

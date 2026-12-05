@@ -667,7 +667,9 @@ Le projet compte environ 395 jours de travail estimés, soit environ 2 ans et 3 
 
 - [ ] **T3.17** Images, audio, fichiers, batch — 10 j — FR-API-5.
 - [ ] **T3.18** Dix fournisseurs supplémentaires (xAI, DeepSeek, Cerebras, Fireworks, Perplexity, Hugging Face, Replicate, Cloudflare, Databricks, SageMaker) — 15 j — FR-PRV-3.
-- [ ] **T3.19** Points d'entrée natifs GenAI et Bedrock — 2 j — FR-API-4.
+- [ ] **T3.19** Points d'entrée natifs GenAI et Bedrock — 2 j — FR-API-4. *GenAI fait le
+  2026-12-05 (`/genai/{v1,v1beta}/models/...`, SDK Google Python et TypeScript en CI) ; reste
+  Bedrock.*
 
 ### Phase 4 — Écosystème (35 j, v2.x, ordre libre)
 

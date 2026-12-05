@@ -39,7 +39,7 @@ python -m pytest tests/sdk/python -q
 BUNTUU_BINARY=./target/release/buntu BUNTUU_MOCK_URL=http://127.0.0.1:19001 python -m pytest python/tests -q
 # Lanceur npm `@buntuu/cli` : `serve()` contre le même binaire.
 (cd npx && BUNTUU_BINARY=../target/release/buntu BUNTUU_MOCK_URL=http://127.0.0.1:19001 node --test test/serve.test.mjs)
-(cd tests/sdk/ts && npm install --silent && node test_gateway.mjs && node test_anthropic.mjs)
+(cd tests/sdk/ts && npm install --silent && node test_gateway.mjs && node test_anthropic.mjs && node test_genai.mjs)
 # `-count=1` : jamais de résultat en cache, les tests appellent une passerelle externe.
 (cd tests/sdk/go && go test -count=1 ./...)
 (cd tests/sdk/java && mvn -q -B test && echo "SDK Java : OK")
