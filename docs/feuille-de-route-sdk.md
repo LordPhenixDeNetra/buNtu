@@ -38,8 +38,10 @@ millisecondes d'un modèle.
   (`tests/sdk/ts/test_anthropic.mjs`).
 - [x] SDK OpenAI **Go** ajouté au job `sdk` (2026-11-30) : réponse, flux, embeddings et
   liste des modèles (`tests/sdk/go`).
-- [ ] SDK OpenAI **Java** ajouté au job `sdk`.
-- [ ] SDK OpenAI **.NET** ajouté au job `sdk`.
+- [x] SDK OpenAI **Java** ajouté au job `sdk` (2026-12-05) : réponse, flux, embeddings et liste
+  des modèles (`tests/sdk/java`, JUnit 5).
+- [x] SDK OpenAI **.NET** ajouté au job `sdk` (2026-12-05) : mêmes vérifications
+  (`tests/sdk/dotnet`).
 - [ ] Point d'entrée natif Google GenAI `/genai/v1beta/...` pour le SDK Google (FR-API-4, priorité
   S).
 
