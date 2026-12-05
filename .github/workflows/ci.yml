@@ -95,9 +95,9 @@ jobs:
       - run: cargo nextest run --workspace --locked --no-tests=pass
 
   sdk:
-    name: sdk (python + typescript + go)
+    name: sdk (python + typescript + go + java + dotnet)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -112,6 +112,15 @@ jobs:
         with:
           go-version-file: tests/sdk/go/go.mod
           cache-dependency-path: tests/sdk/go/go.sum
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: tests/sdk/java/pom.xml
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
       - run: npm ci
         working-directory: ui
       - run: npm run build
