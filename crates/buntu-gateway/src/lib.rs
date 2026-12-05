@@ -62,6 +62,15 @@ pub fn app_with_state(state: GatewayState) -> Router {
             "/anthropic/v1/messages",
             post(routes::anthropic::messages::messages),
         )
+        // Les SDK GenAI appellent `v1` par défaut (3.x) et `v1beta` sur demande : même format.
+        .route(
+            "/genai/v1/models/{*target}",
+            post(routes::genai::generate::generate),
+        )
+        .route(
+            "/genai/v1beta/models/{*target}",
+            post(routes::genai::generate::generate),
+        )
         .route("/", get(ui::index))
         .route("/{*path}", get(ui::asset))
         .with_state(state.clone());
