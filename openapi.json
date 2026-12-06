@@ -13,7 +13,7 @@
     "/admin/v1/openapi.json": {
       "get": {
         "tags": [
-          "handlers"
+          "meta"
         ],
         "operationId": "openapi_json",
         "responses": {
@@ -26,7 +26,7 @@
     "/admin/v1/providers": {
       "get": {
         "tags": [
-          "handlers"
+          "providers"
         ],
         "operationId": "list_providers",
         "parameters": [
@@ -52,6 +52,7 @@
         ],
         "responses": {
           "200": {
+            "description": "Succès",
             "content": {
               "application/json": {
                 "schema": {
@@ -64,7 +65,7 @@
       },
       "post": {
         "tags": [
-          "handlers"
+          "providers"
         ],
         "operationId": "create_provider",
         "requestBody": {
@@ -79,6 +80,7 @@
         },
         "responses": {
           "201": {
+            "description": "Créé",
             "content": {
               "application/json": {
                 "schema": {
@@ -88,6 +90,7 @@
             }
           },
           "400": {
+            "description": "Requête invalide (`invalid_request`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -102,7 +105,7 @@
     "/admin/v1/providers/{id}": {
       "get": {
         "tags": [
-          "handlers"
+          "providers"
         ],
         "operationId": "get_provider",
         "parameters": [
@@ -118,6 +121,7 @@
         ],
         "responses": {
           "200": {
+            "description": "Succès",
             "content": {
               "application/json": {
                 "schema": {
@@ -127,6 +131,7 @@
             }
           },
           "404": {
+            "description": "Introuvable (`not_found`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -139,7 +144,7 @@
       },
       "delete": {
         "tags": [
-          "handlers"
+          "providers"
         ],
         "operationId": "delete_provider",
         "parameters": [
@@ -154,8 +159,11 @@
           }
         ],
         "responses": {
-          "204": {},
+          "204": {
+            "description": "Fait, sans contenu"
+          },
           "404": {
+            "description": "Introuvable (`not_found`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -168,7 +176,7 @@
       },
       "patch": {
         "tags": [
-          "handlers"
+          "providers"
         ],
         "operationId": "update_provider",
         "parameters": [
@@ -194,6 +202,7 @@
         },
         "responses": {
           "200": {
+            "description": "Succès",
             "content": {
               "application/json": {
                 "schema": {
@@ -203,6 +212,7 @@
             }
           },
           "400": {
+            "description": "Requête invalide (`invalid_request`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -212,6 +222,7 @@
             }
           },
           "404": {
+            "description": "Introuvable (`not_found`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -226,7 +237,7 @@
     "/admin/v1/providers/{id}/keys": {
       "post": {
         "tags": [
-          "handlers"
+          "providers"
         ],
         "operationId": "create_key",
         "parameters": [
@@ -252,6 +263,7 @@
         },
         "responses": {
           "201": {
+            "description": "Créé",
             "content": {
               "application/json": {
                 "schema": {
@@ -261,6 +273,7 @@
             }
           },
           "400": {
+            "description": "Requête invalide (`invalid_request`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -270,6 +283,7 @@
             }
           },
           "404": {
+            "description": "Introuvable (`not_found`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -284,7 +298,7 @@
     "/admin/v1/providers/{id}/keys/{index}": {
       "delete": {
         "tags": [
-          "handlers"
+          "providers"
         ],
         "operationId": "delete_key",
         "parameters": [
@@ -309,8 +323,11 @@
           }
         ],
         "responses": {
-          "204": {},
+          "204": {
+            "description": "Fait, sans contenu"
+          },
           "400": {
+            "description": "Requête invalide (`invalid_request`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -320,6 +337,7 @@
             }
           },
           "404": {
+            "description": "Introuvable (`not_found`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -332,7 +350,7 @@
       },
       "patch": {
         "tags": [
-          "handlers"
+          "providers"
         ],
         "operationId": "update_key",
         "parameters": [
@@ -367,8 +385,11 @@
           "required": true
         },
         "responses": {
-          "204": {},
+          "204": {
+            "description": "Fait, sans contenu"
+          },
           "400": {
+            "description": "Requête invalide (`invalid_request`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -378,6 +399,7 @@
             }
           },
           "404": {
+            "description": "Introuvable (`not_found`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -392,7 +414,7 @@
     "/admin/v1/requests": {
       "get": {
         "tags": [
-          "handlers"
+          "requests"
         ],
         "operationId": "list_requests",
         "parameters": [
@@ -448,6 +470,7 @@
         ],
         "responses": {
           "200": {
+            "description": "Succès",
             "content": {
               "application/json": {
                 "schema": {
@@ -457,6 +480,7 @@
             }
           },
           "500": {
+            "description": "Journal indisponible (`internal_error`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -471,7 +495,7 @@
     "/admin/v1/requests/{id}": {
       "get": {
         "tags": [
-          "handlers"
+          "requests"
         ],
         "operationId": "get_request",
         "parameters": [
@@ -487,6 +511,7 @@
         ],
         "responses": {
           "200": {
+            "description": "Succès",
             "content": {
               "application/json": {
                 "schema": {
@@ -496,6 +521,7 @@
             }
           },
           "404": {
+            "description": "Introuvable (`not_found`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -510,7 +536,7 @@
     "/admin/v1/routes": {
       "get": {
         "tags": [
-          "handlers"
+          "routes"
         ],
         "operationId": "list_routes",
         "parameters": [
@@ -536,6 +562,7 @@
         ],
         "responses": {
           "200": {
+            "description": "Succès",
             "content": {
               "application/json": {
                 "schema": {
@@ -548,7 +575,7 @@
       },
       "post": {
         "tags": [
-          "handlers"
+          "routes"
         ],
         "operationId": "create_route",
         "requestBody": {
@@ -563,6 +590,7 @@
         },
         "responses": {
           "201": {
+            "description": "Créé",
             "content": {
               "application/json": {
                 "schema": {
@@ -572,6 +600,7 @@
             }
           },
           "400": {
+            "description": "Requête invalide (`invalid_request`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -586,7 +615,7 @@
     "/admin/v1/routes/{alias}": {
       "get": {
         "tags": [
-          "handlers"
+          "routes"
         ],
         "operationId": "get_route",
         "parameters": [
@@ -602,6 +631,7 @@
         ],
         "responses": {
           "200": {
+            "description": "Succès",
             "content": {
               "application/json": {
                 "schema": {
@@ -611,6 +641,7 @@
             }
           },
           "404": {
+            "description": "Introuvable (`not_found`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -623,7 +654,7 @@
       },
       "delete": {
         "tags": [
-          "handlers"
+          "routes"
         ],
         "operationId": "delete_route",
         "parameters": [
@@ -638,8 +669,11 @@
           }
         ],
         "responses": {
-          "204": {},
+          "204": {
+            "description": "Fait, sans contenu"
+          },
           "404": {
+            "description": "Introuvable (`not_found`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -652,7 +686,7 @@
       },
       "patch": {
         "tags": [
-          "handlers"
+          "routes"
         ],
         "operationId": "update_route",
         "parameters": [
@@ -678,6 +712,7 @@
         },
         "responses": {
           "200": {
+            "description": "Succès",
             "content": {
               "application/json": {
                 "schema": {
@@ -687,6 +722,7 @@
             }
           },
           "404": {
+            "description": "Introuvable (`not_found`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -701,7 +737,7 @@
     "/admin/v1/stats": {
       "get": {
         "tags": [
-          "handlers"
+          "stats"
         ],
         "operationId": "stats",
         "parameters": [
@@ -718,6 +754,7 @@
         ],
         "responses": {
           "200": {
+            "description": "Succès",
             "content": {
               "application/json": {
                 "schema": {
@@ -727,6 +764,7 @@
             }
           },
           "500": {
+            "description": "Journal indisponible (`internal_error`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1122,6 +1160,17 @@
           }
         }
       }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
     }
-  }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ]
 }

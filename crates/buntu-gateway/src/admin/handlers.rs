@@ -301,11 +301,11 @@ fn not_found(message: &str) -> Response {
 // Fournisseurs
 // ---------------------------------------------------------------------------------------------
 
-#[utoipa::path(get, path = "/admin/v1/providers",
+#[utoipa::path(get, tag = "providers", path = "/admin/v1/providers",
     params(
         ("cursor" = Option<String>, Query, description = "Curseur de pagination (dernier identifiant reçu)"),
         ("limit" = Option<usize>, Query, description = "Taille de page, 1 à 100 (défaut 20)")),
-    responses((status = 200, body = ProviderPage)))]
+    responses((status = 200, description = "Succès", body = ProviderPage)))]
 pub async fn list_providers(
     State(state): State<GatewayState>,
     Query(query): Query<Pagination>,
@@ -322,8 +322,8 @@ pub async fn list_providers(
     })
 }
 
-#[utoipa::path(post, path = "/admin/v1/providers", request_body = CreateProvider,
-    responses((status = 201, body = ProviderView), (status = 400, body = ErrorEnvelope)))]
+#[utoipa::path(post, tag = "providers", path = "/admin/v1/providers", request_body = CreateProvider,
+    responses((status = 201, description = "Créé", body = ProviderView), (status = 400, description = "Requête invalide (`invalid_request`)", body = ErrorEnvelope)))]
 pub async fn create_provider(
     State(state): State<GatewayState>,
     Json(body): Json<CreateProvider>,
@@ -355,9 +355,9 @@ pub async fn create_provider(
     }
 }
 
-#[utoipa::path(get, path = "/admin/v1/providers/{id}",
+#[utoipa::path(get, tag = "providers", path = "/admin/v1/providers/{id}",
     params(("id" = String, Path, description = "Identifiant du fournisseur")),
-    responses((status = 200, body = ProviderView), (status = 404, body = ErrorEnvelope)))]
+    responses((status = 200, description = "Succès", body = ProviderView), (status = 404, description = "Introuvable (`not_found`)", body = ErrorEnvelope)))]
 pub async fn get_provider(State(state): State<GatewayState>, Path(id): Path<String>) -> Response {
     match providers(&state).into_iter().find(|view| view.id == id) {
         Some(view) => ok(view),
@@ -365,10 +365,10 @@ pub async fn get_provider(State(state): State<GatewayState>, Path(id): Path<Stri
     }
 }
 
-#[utoipa::path(patch, path = "/admin/v1/providers/{id}",
+#[utoipa::path(patch, tag = "providers", path = "/admin/v1/providers/{id}",
     params(("id" = String, Path, description = "Identifiant du fournisseur")),
     request_body = UpdateProvider,
-    responses((status = 200, body = ProviderView), (status = 400, body = ErrorEnvelope), (status = 404, body = ErrorEnvelope)))]
+    responses((status = 200, description = "Succès", body = ProviderView), (status = 400, description = "Requête invalide (`invalid_request`)", body = ErrorEnvelope), (status = 404, description = "Introuvable (`not_found`)", body = ErrorEnvelope)))]
 pub async fn update_provider(
     State(state): State<GatewayState>,
     Path(id): Path<String>,
@@ -393,9 +393,9 @@ pub async fn update_provider(
     }
 }
 
-#[utoipa::path(delete, path = "/admin/v1/providers/{id}",
+#[utoipa::path(delete, tag = "providers", path = "/admin/v1/providers/{id}",
     params(("id" = String, Path, description = "Identifiant du fournisseur")),
-    responses((status = 204), (status = 404, body = ErrorEnvelope)))]
+    responses((status = 204, description = "Fait, sans contenu"), (status = 404, description = "Introuvable (`not_found`)", body = ErrorEnvelope)))]
 pub async fn delete_provider(
     State(state): State<GatewayState>,
     Path(id): Path<String>,
@@ -414,10 +414,10 @@ pub async fn delete_provider(
     }
 }
 
-#[utoipa::path(post, path = "/admin/v1/providers/{id}/keys",
+#[utoipa::path(post, tag = "providers", path = "/admin/v1/providers/{id}/keys",
     params(("id" = String, Path, description = "Identifiant du fournisseur")),
     request_body = CreateKey,
-    responses((status = 201, body = KeyView), (status = 400, body = ErrorEnvelope), (status = 404, body = ErrorEnvelope)))]
+    responses((status = 201, description = "Créé", body = KeyView), (status = 400, description = "Requête invalide (`invalid_request`)", body = ErrorEnvelope), (status = 404, description = "Introuvable (`not_found`)", body = ErrorEnvelope)))]
 pub async fn create_key(
     State(state): State<GatewayState>,
     Path(id): Path<String>,
@@ -443,11 +443,11 @@ pub async fn create_key(
     }
 }
 
-#[utoipa::path(delete, path = "/admin/v1/providers/{id}/keys/{index}",
+#[utoipa::path(delete, tag = "providers", path = "/admin/v1/providers/{id}/keys/{index}",
     params(
         ("id" = String, Path, description = "Identifiant du fournisseur"),
         ("index" = usize, Path, description = "Position de la clé")),
-    responses((status = 204), (status = 400, body = ErrorEnvelope), (status = 404, body = ErrorEnvelope)))]
+    responses((status = 204, description = "Fait, sans contenu"), (status = 400, description = "Requête invalide (`invalid_request`)", body = ErrorEnvelope), (status = 404, description = "Introuvable (`not_found`)", body = ErrorEnvelope)))]
 pub async fn delete_key(
     State(state): State<GatewayState>,
     Path((id, index)): Path<(String, usize)>,
@@ -471,12 +471,12 @@ pub async fn delete_key(
     }
 }
 
-#[utoipa::path(patch, path = "/admin/v1/providers/{id}/keys/{index}",
+#[utoipa::path(patch, tag = "providers", path = "/admin/v1/providers/{id}/keys/{index}",
     params(
         ("id" = String, Path, description = "Identifiant du fournisseur"),
         ("index" = usize, Path, description = "Position de la clé")),
     request_body = UpdateKey,
-    responses((status = 204), (status = 400, body = ErrorEnvelope), (status = 404, body = ErrorEnvelope)))]
+    responses((status = 204, description = "Fait, sans contenu"), (status = 400, description = "Requête invalide (`invalid_request`)", body = ErrorEnvelope), (status = 404, description = "Introuvable (`not_found`)", body = ErrorEnvelope)))]
 pub async fn update_key(
     State(state): State<GatewayState>,
     Path((id, index)): Path<(String, usize)>,
@@ -506,11 +506,11 @@ pub async fn update_key(
 // Routes
 // ---------------------------------------------------------------------------------------------
 
-#[utoipa::path(get, path = "/admin/v1/routes",
+#[utoipa::path(get, tag = "routes", path = "/admin/v1/routes",
     params(
         ("cursor" = Option<String>, Query, description = "Curseur de pagination"),
         ("limit" = Option<usize>, Query, description = "Taille de page, 1 à 100 (défaut 20)")),
-    responses((status = 200, body = RoutePage)))]
+    responses((status = 200, description = "Succès", body = RoutePage)))]
 pub async fn list_routes(
     State(state): State<GatewayState>,
     Query(query): Query<Pagination>,
@@ -527,8 +527,8 @@ pub async fn list_routes(
     })
 }
 
-#[utoipa::path(post, path = "/admin/v1/routes", request_body = CreateRoute,
-    responses((status = 201, body = RouteView), (status = 400, body = ErrorEnvelope)))]
+#[utoipa::path(post, tag = "routes", path = "/admin/v1/routes", request_body = CreateRoute,
+    responses((status = 201, description = "Créé", body = RouteView), (status = 400, description = "Requête invalide (`invalid_request`)", body = ErrorEnvelope)))]
 pub async fn create_route(
     State(state): State<GatewayState>,
     Json(body): Json<CreateRoute>,
@@ -559,9 +559,9 @@ pub async fn create_route(
     }
 }
 
-#[utoipa::path(get, path = "/admin/v1/routes/{alias}",
+#[utoipa::path(get, tag = "routes", path = "/admin/v1/routes/{alias}",
     params(("alias" = String, Path, description = "Alias de la route")),
-    responses((status = 200, body = RouteView), (status = 404, body = ErrorEnvelope)))]
+    responses((status = 200, description = "Succès", body = RouteView), (status = 404, description = "Introuvable (`not_found`)", body = ErrorEnvelope)))]
 pub async fn get_route(State(state): State<GatewayState>, Path(alias): Path<String>) -> Response {
     match routes(&state).into_iter().find(|view| view.alias == alias) {
         Some(view) => ok(view),
@@ -569,10 +569,10 @@ pub async fn get_route(State(state): State<GatewayState>, Path(alias): Path<Stri
     }
 }
 
-#[utoipa::path(patch, path = "/admin/v1/routes/{alias}",
+#[utoipa::path(patch, tag = "routes", path = "/admin/v1/routes/{alias}",
     params(("alias" = String, Path, description = "Alias de la route")),
     request_body = UpdateRoute,
-    responses((status = 200, body = RouteView), (status = 404, body = ErrorEnvelope)))]
+    responses((status = 200, description = "Succès", body = RouteView), (status = 404, description = "Introuvable (`not_found`)", body = ErrorEnvelope)))]
 pub async fn update_route(
     State(state): State<GatewayState>,
     Path(alias): Path<String>,
@@ -594,9 +594,9 @@ pub async fn update_route(
     }
 }
 
-#[utoipa::path(delete, path = "/admin/v1/routes/{alias}",
+#[utoipa::path(delete, tag = "routes", path = "/admin/v1/routes/{alias}",
     params(("alias" = String, Path, description = "Alias de la route")),
-    responses((status = 204), (status = 404, body = ErrorEnvelope)))]
+    responses((status = 204, description = "Fait, sans contenu"), (status = 404, description = "Introuvable (`not_found`)", body = ErrorEnvelope)))]
 pub async fn delete_route(
     State(state): State<GatewayState>,
     Path(alias): Path<String>,
@@ -670,14 +670,14 @@ fn journal_unavailable() -> Response {
     })
 }
 
-#[utoipa::path(get, path = "/admin/v1/requests",
+#[utoipa::path(get, tag = "requests", path = "/admin/v1/requests",
     params(
         ("cursor" = Option<i64>, Query, description = "Curseur de pagination (rowid)"),
         ("limit" = Option<i64>, Query, description = "Taille de page, 1 à 100 (défaut 20)"),
         ("provider" = Option<String>, Query, description = "Filtrer par fournisseur"),
         ("status" = Option<u16>, Query, description = "Filtrer par statut HTTP"),
         ("model" = Option<String>, Query, description = "Filtrer par modèle")),
-    responses((status = 200, body = RequestLogPage), (status = 500, body = ErrorEnvelope)))]
+    responses((status = 200, description = "Succès", body = RequestLogPage), (status = 500, description = "Journal indisponible (`internal_error`)", body = ErrorEnvelope)))]
 pub async fn list_requests(
     State(state): State<GatewayState>,
     Query(filters): Query<RequestFilters>,
@@ -712,9 +712,9 @@ pub async fn list_requests(
     }
 }
 
-#[utoipa::path(get, path = "/admin/v1/requests/{id}",
+#[utoipa::path(get, tag = "requests", path = "/admin/v1/requests/{id}",
     params(("id" = String, Path, description = "Identifiant de la requête")),
-    responses((status = 200, body = RequestLogView), (status = 404, body = ErrorEnvelope)))]
+    responses((status = 200, description = "Succès", body = RequestLogView), (status = 404, description = "Introuvable (`not_found`)", body = ErrorEnvelope)))]
 pub async fn get_request(State(state): State<GatewayState>, Path(id): Path<String>) -> Response {
     let Some(store) = state.store.clone() else {
         return journal_unavailable();
@@ -744,9 +744,9 @@ pub struct StatsQuery {
 const DEFAULT_STATS_WINDOW: i64 = 24 * 3600;
 const MAX_STATS_WINDOW: i64 = 30 * 24 * 3600;
 
-#[utoipa::path(get, path = "/admin/v1/stats",
+#[utoipa::path(get, tag = "stats", path = "/admin/v1/stats",
     params(("window_seconds" = Option<i64>, Query, description = "Fenêtre en secondes, 60 à 2 592 000 (défaut 86 400)")),
-    responses((status = 200, body = StatsView), (status = 500, body = ErrorEnvelope)))]
+    responses((status = 200, description = "Succès", body = StatsView), (status = 500, description = "Journal indisponible (`internal_error`)", body = ErrorEnvelope)))]
 pub async fn stats(State(state): State<GatewayState>, Query(query): Query<StatsQuery>) -> Response {
     let Some(store) = state.store.clone() else {
         return journal_unavailable();
@@ -776,7 +776,7 @@ pub async fn stats(State(state): State<GatewayState>, Query(query): Query<StatsQ
 // OpenAPI
 // ---------------------------------------------------------------------------------------------
 
-#[utoipa::path(get, path = "/admin/v1/openapi.json",
+#[utoipa::path(get, tag = "meta", path = "/admin/v1/openapi.json",
     responses((status = 200, description = "Spécification OpenAPI de l'API d'administration")))]
 pub async fn openapi_json() -> Response {
     Json(AdminApi::openapi()).into_response()
