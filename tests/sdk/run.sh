@@ -37,8 +37,19 @@ export BUNTU_BASE_URL=http://127.0.0.1:19000
 python -m pytest tests/sdk/python -q
 # Paquet Python `buntuu` (ADR-0010) : roues et `serve()` contre le binaire construit ci-dessus.
 BUNTUU_BINARY=./target/release/buntu BUNTUU_MOCK_URL=http://127.0.0.1:19001 python -m pytest python/tests -q
-# Lanceur npm `@buntuu/cli` : `serve()` contre le même binaire.
-(cd npx && BUNTUU_BINARY=../target/release/buntu BUNTUU_MOCK_URL=http://127.0.0.1:19001 node --test test/serve.test.mjs)
+# Lanceur npm `@buntuu/cli` : `serve()` et le client d'administration contre le même binaire.
+(cd npx && BUNTUU_BINARY=../target/release/buntu BUNTUU_MOCK_URL=http://127.0.0.1:19001 node --test test/serve.test.mjs test/admin.test.mjs)
+# Types du client d'administration (T4.4) : à jour avec `openapi.json`, puis vérifiés par tsc
+# (outils déjà installés par `npm ci` dans `ui/`).
+ADMIN_SCHEMA="${TMPDIR:-/tmp}/admin-schema.d.ts"
+ui/node_modules/.bin/openapi-typescript openapi.json -o "${ADMIN_SCHEMA}"
+cmp -s "${ADMIN_SCHEMA}" npx/admin-schema.d.ts || {
+  echo "npx/admin-schema.d.ts périmé : ui/node_modules/.bin/openapi-typescript openapi.json -o npx/admin-schema.d.ts"
+  exit 1
+}
+ui/node_modules/.bin/tsc --noEmit --strict --target es2022 --lib es2022,dom,dom.asynciterable \
+  --module nodenext --moduleResolution nodenext npx/test/admin-types.ts
+echo "Types du client d'administration TypeScript : OK"
 (cd tests/sdk/ts && npm install --silent && node test_gateway.mjs && node test_anthropic.mjs && node test_genai.mjs)
 # `-count=1` : jamais de résultat en cache, les tests appellent une passerelle externe.
 (cd tests/sdk/go && go test -count=1 ./...)

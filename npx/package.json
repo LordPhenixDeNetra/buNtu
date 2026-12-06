@@ -1,7 +1,7 @@
 {
   "name": "@buntuu/cli",
   "version": "0.5.0",
-  "description": "Lanceur de la passerelle IA buNtu : npx (binaire natif vérifié par SHA-256) et serve() pour la démarrer depuis Node.",
+  "description": "Lanceur de la passerelle IA buNtu : npx (binaire natif vérifié par SHA-256), serve() pour la démarrer depuis Node et client typé de l'API d'administration.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -10,12 +10,25 @@
   },
   "homepage": "https://github.com/LordPhenixDeNetra/buNtu#readme",
   "main": "serve.js",
+  "exports": {
+    ".": "./serve.js",
+    "./admin": {
+      "types": "./admin.d.ts",
+      "default": "./admin.js"
+    },
+    "./cli.js": "./cli.js",
+    "./serve.js": "./serve.js",
+    "./package.json": "./package.json"
+  },
   "bin": {
     "buntu": "cli.js"
   },
   "files": [
     "cli.js",
     "serve.js",
+    "admin.js",
+    "admin.d.ts",
+    "admin-schema.d.ts",
     "README.md"
   ],
   "engines": {

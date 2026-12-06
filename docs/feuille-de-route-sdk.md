@@ -73,9 +73,11 @@ millisecondes d'un modèle.
 Pour automatiser la configuration (fournisseurs, clés, routes, journal, statistiques) sans la
 console.
 
-- [ ] **TypeScript**, généré depuis `openapi.json`. La console utilise déjà
-  `openapi-typescript` et `openapi-fetch` : le SDK reprend cette base, avec l'authentification
-  `Bearer`, la pagination par curseur et des erreurs typées par `error.code`.
+- [x] **TypeScript** (2026-12-05) : `@buntuu/cli/admin`, dans le paquet npm existant. Types
+  générés depuis `openapi.json` par `openapi-typescript` (comme la console), `fetch` natif sans
+  dépendance, authentification `Bearer`, pagination par curseur (`list()`) et erreurs typées
+  par `error.code` (`AdminError`). Types vérifiés par `tsc` et client testé contre buNtu au job
+  `sdk`.
 - [ ] **Python**, mêmes principes.
 - [ ] Documentation « générer un client pour un autre langage » depuis `openapi.json`
   (openapi-generator), sans maintenir d'autres SDK à la main.

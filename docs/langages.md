@@ -118,6 +118,20 @@ console.log(completion.choices[0].message.content);
 await gateway.stop();
 ```
 
+### TypeScript / JavaScript, API d'administration
+
+`@buntuu/cli/admin` pilote buNtu sans la console (fournisseurs, clés, routes, journal,
+statistiques), avec des types générés depuis `openapi.json`. Détails dans le
+[README du paquet](../npx/README.md#client-de-lapi-dadministration).
+
+```ts
+import { admin } from '@buntuu/cli/admin';
+
+const client = admin({ baseUrl: 'http://127.0.0.1:8080', token: process.env.BUNTU_ADMIN_TOKEN });
+await client.request('POST', '/admin/v1/routes', { body: { alias: 'chat', fallbacks: ['openai/gpt-4o-mini'] } });
+for await (const route of client.list('/admin/v1/routes')) console.log(route.alias);
+```
+
 ## Go
 
 ```sh
