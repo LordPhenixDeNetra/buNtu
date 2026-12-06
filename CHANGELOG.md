@@ -6,6 +6,64 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 le [versionnage sémantique](https://semver.org/lang/fr/) (avant 1.0, une mineure peut casser :
 voir `docs/release.md`).
 
+## [0.6.0] - 2026-12-06
+
+buNtu se pilote depuis le code : clients de l'API d'administration en TypeScript et en Python,
+et génération d'un client pour tout autre langage depuis `openapi.json` (T4.4).
+
+### À noter
+
+- **Client d'administration TypeScript** : `import { admin } from "@buntuu/cli/admin"`.
+  Chemins, paramètres, corps et réponses typés depuis `openapi.json` ; jeton d'administration,
+  pagination par curseur (`list()`), erreurs `AdminError` avec le code stable de buNtu.
+- **Client d'administration Python** : `from buntuu.admin import admin`, même interface,
+  bibliothèque standard seulement.
+- **Autres langages** : `openapi.json` est désormais accepté par openapi-generator (description
+  de chaque réponse, authentification par jeton déclarée, opérations regroupées par ressource). Voir
+  `docs/langages.md`, section « API d'administration depuis un autre langage ».
+- **Changement de comportement** : un fournisseur, une route, une clé ou une entrée du journal
+  inconnus dans l'API d'administration répondent maintenant **404 `not_found`**, comme
+  `openapi.json` l'a toujours documenté, et non plus 400 `invalid_request`. Un script qui
+  testait le 400 doit tester le 404 ou `error.code == "not_found"`.
+- **Écart à la procédure** : la campagne de benchmark exigée avant une mineure
+  (`docs/release.md`) n'a pas été refaite, comme pour la v0.5.0. Le chemin des requêtes n'a pas
+  changé ; seules l'administration et sa spécification ont bougé.
+
+### Nouveautés
+
+- **npx** : Add a typed client for the admin API
+- **schema** : Add a not_found gateway error
+- **python** : Add a client for the admin API
+
+### Corrections
+
+- **gateway** : Answer 404 for unknown admin resources
+- **gateway** : Make openapi.json usable by client generators
+
+### Documentation
+
+- Record release v0.5.0
+- Document the TypeScript admin client and track T4.4
+- Translate and document the not_found error
+- Document the Python admin client and track T4.4
+- Explain how to generate an admin client for any language
+- Mark T4.4 as done
+
+### Tests
+
+- **npx** : Cover the admin client and check its types
+- **python** : Cover the admin client
+
+### Maintenance
+
+- **sdk** : Run the admin client tests and check its generated types
+- Regenerate the TypeScript types from openapi.json
+
+### Contributeurs
+
+- @LordPhenixDeNetra
+- @NetraDevLPDN
+
 ## [0.5.0] - 2026-12-05
 
 Jalon MVP (cahier §14) : toutes les tâches de la phase 1 sont livrées. buNtu parle désormais
