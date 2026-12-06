@@ -310,6 +310,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Succès */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -333,6 +334,7 @@ export interface operations {
             };
         };
         responses: {
+            /** @description Créé */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -341,6 +343,7 @@ export interface operations {
                     "application/json": components["schemas"]["ProviderView"];
                 };
             };
+            /** @description Requête invalide (`invalid_request`) */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -363,6 +366,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Succès */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -371,6 +375,7 @@ export interface operations {
                     "application/json": components["schemas"]["ProviderView"];
                 };
             };
+            /** @description Introuvable (`not_found`) */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -393,12 +398,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Fait, sans contenu */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Introuvable (`not_found`) */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -425,6 +432,7 @@ export interface operations {
             };
         };
         responses: {
+            /** @description Succès */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -433,6 +441,7 @@ export interface operations {
                     "application/json": components["schemas"]["ProviderView"];
                 };
             };
+            /** @description Requête invalide (`invalid_request`) */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -441,6 +450,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorEnvelope"];
                 };
             };
+            /** @description Introuvable (`not_found`) */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -467,6 +477,7 @@ export interface operations {
             };
         };
         responses: {
+            /** @description Créé */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -475,6 +486,7 @@ export interface operations {
                     "application/json": components["schemas"]["KeyView"];
                 };
             };
+            /** @description Requête invalide (`invalid_request`) */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -483,6 +495,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorEnvelope"];
                 };
             };
+            /** @description Introuvable (`not_found`) */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -507,12 +520,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Fait, sans contenu */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Requête invalide (`invalid_request`) */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -521,6 +536,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorEnvelope"];
                 };
             };
+            /** @description Introuvable (`not_found`) */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -549,12 +565,14 @@ export interface operations {
             };
         };
         responses: {
+            /** @description Fait, sans contenu */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Requête invalide (`invalid_request`) */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -563,6 +581,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorEnvelope"];
                 };
             };
+            /** @description Introuvable (`not_found`) */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -593,6 +612,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Succès */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -601,6 +621,7 @@ export interface operations {
                     "application/json": components["schemas"]["RequestLogPage"];
                 };
             };
+            /** @description Journal indisponible (`internal_error`) */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -623,6 +644,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Succès */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -631,6 +653,7 @@ export interface operations {
                     "application/json": components["schemas"]["RequestLogView"];
                 };
             };
+            /** @description Introuvable (`not_found`) */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -655,6 +678,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Succès */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -678,6 +702,7 @@ export interface operations {
             };
         };
         responses: {
+            /** @description Créé */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -686,6 +711,7 @@ export interface operations {
                     "application/json": components["schemas"]["RouteView"];
                 };
             };
+            /** @description Requête invalide (`invalid_request`) */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -708,6 +734,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Succès */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -716,6 +743,7 @@ export interface operations {
                     "application/json": components["schemas"]["RouteView"];
                 };
             };
+            /** @description Introuvable (`not_found`) */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -738,12 +766,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Fait, sans contenu */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
+            /** @description Introuvable (`not_found`) */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -770,6 +800,7 @@ export interface operations {
             };
         };
         responses: {
+            /** @description Succès */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -778,6 +809,7 @@ export interface operations {
                     "application/json": components["schemas"]["RouteView"];
                 };
             };
+            /** @description Introuvable (`not_found`) */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -800,6 +832,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Succès */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -808,6 +841,7 @@ export interface operations {
                     "application/json": components["schemas"]["StatsView"];
                 };
             };
+            /** @description Journal indisponible (`internal_error`) */
             500: {
                 headers: {
                     [name: string]: unknown;
