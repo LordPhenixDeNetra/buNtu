@@ -78,7 +78,9 @@ console.
   dépendance, authentification `Bearer`, pagination par curseur (`list()`) et erreurs typées
   par `error.code` (`AdminError`). Types vérifiés par `tsc` et client testé contre buNtu au job
   `sdk`.
-- [ ] **Python**, mêmes principes.
+- [x] **Python** (2026-12-06) : `buntuu.admin`, dans le paquet existant. Mêmes principes
+  (`Bearer`, `list()` par curseur, `AdminError` avec `code`), bibliothèque standard seulement ;
+  réponses en `dict`. Testé contre buNtu au job `sdk`.
 - [ ] Documentation « générer un client pour un autre langage » depuis `openapi.json`
   (openapi-generator), sans maintenir d'autres SDK à la main.
 

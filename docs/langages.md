@@ -81,6 +81,22 @@ with buntuu.serve(config="buntu.toml") as gateway:
 La commande `buntu` (ou `python -m buntuu`) lance aussi le binaire directement. Pour un serveur
 partagé, remplacez `gateway.base_url` par son adresse : le reste du code ne change pas.
 
+### Python, API d'administration
+
+`buntuu.admin` pilote buNtu sans la console (fournisseurs, clés, routes, journal,
+statistiques), avec la même interface que le client TypeScript et la bibliothèque standard
+seulement. Détails dans le [README du paquet](../python/README.md#api-dadministration).
+
+```python
+import os
+from buntuu.admin import admin
+
+client = admin("http://127.0.0.1:8080", token=os.environ["BUNTU_ADMIN_TOKEN"])
+client.request("POST", "/admin/v1/routes", body={"alias": "chat", "fallbacks": ["openai/gpt-4o-mini"]})
+for route in client.list("/admin/v1/routes"):
+    print(route["alias"])
+```
+
 ## TypeScript / JavaScript
 
 ```sh

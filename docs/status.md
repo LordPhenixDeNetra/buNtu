@@ -104,7 +104,8 @@ Avancée hors phase, à la demande du mainteneur : **T3.19 (partie GenAI)**, poi
 CI. Reste Bedrock.
 
 En cours, hors phase : **T4.4** SDK d'administration. TypeScript fait le 2026-12-05
-(`@buntuu/cli/admin`) ; reste Python et la documentation de génération pour les autres langages.
+(`@buntuu/cli/admin`), Python le 2026-12-06 (`buntuu.admin`) ; reste la documentation de
+génération pour les autres langages.
 
 ## Releases publiées
 
