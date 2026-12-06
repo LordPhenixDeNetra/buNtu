@@ -18,6 +18,9 @@ pub enum GatewayError {
     Timeout,
     #[error("invalid request: {message}")]
     InvalidRequest { message: String },
+    /// Ressource inconnue (fournisseur, route, entrée du journal…).
+    #[error("not found: {message}")]
+    NotFound { message: String },
     #[error("authentication failed")]
     Authentication,
     #[error("budget exceeded")]
@@ -41,6 +44,7 @@ impl GatewayError {
             GatewayError::ProviderUnavailable { .. } => "provider_unavailable",
             GatewayError::Timeout => "timeout",
             GatewayError::InvalidRequest { .. } => "invalid_request",
+            GatewayError::NotFound { .. } => "not_found",
             GatewayError::Authentication => "authentication",
             GatewayError::BudgetExceeded => "budget_exceeded",
             GatewayError::AllTargetsFailed { .. } => "all_targets_failed",
@@ -55,6 +59,7 @@ impl GatewayError {
             GatewayError::ProviderUnavailable { .. } => 502,
             GatewayError::Timeout => 504,
             GatewayError::InvalidRequest { .. } => 400,
+            GatewayError::NotFound { .. } => 404,
             GatewayError::Authentication => 401,
             GatewayError::BudgetExceeded => 402,
             GatewayError::AllTargetsFailed { .. } => 502,
@@ -69,7 +74,9 @@ impl GatewayError {
             GatewayError::ProviderUnavailable { .. }
             | GatewayError::Timeout
             | GatewayError::AllTargetsFailed { .. } => "api_error",
-            GatewayError::InvalidRequest { .. } => "invalid_request_error",
+            GatewayError::InvalidRequest { .. } | GatewayError::NotFound { .. } => {
+                "invalid_request_error"
+            }
             GatewayError::Authentication => "authentication_error",
             GatewayError::BudgetExceeded => "insufficient_quota",
             GatewayError::Internal { .. } => "server_error",
@@ -83,7 +90,9 @@ impl GatewayError {
             | GatewayError::ProviderUnavailable { .. }
             | GatewayError::Timeout
             | GatewayError::AllTargetsFailed { .. } => "provider",
-            GatewayError::InvalidRequest { .. } | GatewayError::Authentication => "client",
+            GatewayError::InvalidRequest { .. }
+            | GatewayError::NotFound { .. }
+            | GatewayError::Authentication => "client",
             GatewayError::BudgetExceeded => "budget",
             GatewayError::Internal { .. } => "gateway",
         }

@@ -187,7 +187,9 @@ async fn provider_keys_and_routes_crud() -> Result<(), Box<dyn Error>> {
         .get(format!("{base}/admin/v1/routes/chat"))
         .send()
         .await?;
-    assert_eq!(missing.status(), 400);
+    assert_eq!(missing.status(), 404);
+    let body: Value = missing.json().await?;
+    assert_eq!(body["error"]["code"], "not_found");
     Ok(())
 }
 
@@ -272,6 +274,6 @@ async fn key_weight_can_be_changed() -> Result<(), Box<dyn Error>> {
         .json(&json!({ "weight": 1 }))
         .send()
         .await?;
-    assert_eq!(missing.status(), 400);
+    assert_eq!(missing.status(), 404, "clé absente");
     Ok(())
 }

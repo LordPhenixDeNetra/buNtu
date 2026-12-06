@@ -130,10 +130,9 @@ keys = [{ secret = "sk-test", weight = 1 }]
     assert.equal(typeof stats.requests, "number", JSON.stringify(stats));
 
     await client.request("DELETE", "/admin/v1/routes/{alias}", { path: { alias: "from-sdk" } });
-    // Statut non figé : l'API répond 400 `invalid_request` alors que `openapi.json` annonce 404.
     await assert.rejects(
       client.request("GET", "/admin/v1/routes/{alias}", { path: { alias: "from-sdk" } }),
-      (error) => error instanceof AdminError && /unknown route/.test(error.message)
+      (error) => error instanceof AdminError && error.status === 404 && error.code === "not_found"
     );
   } finally {
     await gateway.stop();

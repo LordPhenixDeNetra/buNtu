@@ -70,6 +70,17 @@ async fn invalid_request() {
 }
 
 #[tokio::test]
+async fn not_found() {
+    let (status, source, _, body) = rendered(GatewayError::NotFound {
+        message: "unknown route `chat`".to_owned(),
+    })
+    .await;
+    assert_eq!(status, 404);
+    assert_eq!(source.as_deref(), Some("client"));
+    insta::assert_json_snapshot!(body);
+}
+
+#[tokio::test]
 async fn authentication() {
     let (status, source, _, body) = rendered(GatewayError::Authentication).await;
     assert_eq!(status, 401);
