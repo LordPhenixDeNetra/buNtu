@@ -282,6 +282,50 @@ curl -s http://127.0.0.1:8080/v1/chat/completions \
 
 Ajouter `"stream": true` renvoie la réponse en flux SSE, au même format qu'OpenAI.
 
+## API d'administration depuis un autre langage
+
+Les clients d'administration maintenus sont TypeScript (`@buntuu/cli/admin`) et Python
+(`buntuu.admin`). Pour Go, Java, C#, PHP, Rust…, générez un client depuis `openapi.json` avec
+[openapi-generator](https://openapi-generator.tech/docs/generators) plutôt que de l'écrire à la
+main : la spécification décrit chaque chemin, schéma et erreur, ainsi que le jeton `Bearer`.
+
+1. Récupérer la spécification : le fichier [`openapi.json`](../openapi.json) du dépôt, ou celle
+   du serveur en cours d'exécution, qui correspond à sa version :
+
+   ```sh
+   curl -s -H "Authorization: Bearer $BUNTU_ADMIN_TOKEN"      http://127.0.0.1:8080/admin/v1/openapi.json -o openapi.json
+   ```
+
+2. Générer le client (`-g go`, `java`, `csharp`, `php`, `rust`… ; liste complète :
+   `openapi-generator-cli list`). Avec Docker :
+
+   ```sh
+   docker run --rm -v "$PWD:/local" openapitools/openapi-generator-cli:v7.28.0 generate      -i /local/openapi.json -g go -o /local/buntuadmin --package-name buntuadmin
+   ```
+
+   Ou avec Node et Java 11+ : `npx @openapitools/openapi-generator-cli generate -i openapi.json
+   -g go -o buntuadmin --package-name buntuadmin`.
+
+3. Passer le jeton d'administration selon le langage (voir le `README.md` généré, section
+   *Authorization*). Les opérations sont regroupées par ressource : `ProvidersAPI`,
+   `RoutesAPI`, `RequestsAPI`, `StatsAPI`. En Go :
+
+   ```go
+   cfg := buntuadmin.NewConfiguration()
+   cfg.Servers = buntuadmin.ServerConfigurations{{URL: "http://127.0.0.1:8080"}}
+   client := buntuadmin.NewAPIClient(cfg)
+   ctx := context.WithValue(context.Background(), buntuadmin.ContextAccessToken, os.Getenv("BUNTU_ADMIN_TOKEN"))
+
+   route, _, err := client.RoutesAPI.CreateRoute(ctx).
+       CreateRoute(*buntuadmin.NewCreateRoute("chat", []string{"openai/gpt-4o-mini"})).Execute()
+   page, _, err := client.RoutesAPI.ListRoutes(ctx).Limit(50).Execute() // suivre page.NextCursor
+   ```
+
+Ce client Go a été généré (openapi-generator 7.28.0), compilé et exécuté contre buNtu le
+2026-12-06 : création et liste de routes, 404 pour une route absente, 401 sans jeton. Les
+autres langages ne sont pas vérifiés en CI ; un client généré se régénère à chaque version de
+buNtu, depuis l'`openapi.json` de cette version.
+
 ## Erreurs
 
 Les erreurs ont la forme OpenAI `{"error": {"message", "type", "code"}}`. Testez `error.code`,
@@ -295,3 +339,6 @@ SDK officiels consultés le 2026-11-30 :
   chaîne) ;
 - Java : <https://github.com/openai/openai-java> (`baseUrl`, `ChatCompletionCreateParams.Builder.model(String)`) ;
 - .NET : <https://github.com/openai/openai-dotnet> (`OpenAIClientOptions.Endpoint`).
+
+Génération de clients, consultée le 2026-12-06 : <https://openapi-generator.tech/docs/installation>
+(image Docker, paquet npm) et <https://openapi-generator.tech/docs/generators/go>.
