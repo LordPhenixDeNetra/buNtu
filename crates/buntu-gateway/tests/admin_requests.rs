@@ -111,7 +111,7 @@ async fn journal_is_paginated_filtered_and_has_a_detail() -> Result<(), Box<dyn 
     assert_eq!(detail["attempts"], 1);
 
     let missing = admin_get(format!("http://{address}/admin/v1/requests/absent")).await?;
-    assert_eq!(missing.status(), 400);
+    assert_eq!(missing.status(), 404);
     handle.abort();
     Ok(())
 }

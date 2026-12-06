@@ -230,7 +230,7 @@ fn base_provider<'a>(
     base.providers
         .iter_mut()
         .find(|provider| provider.id == id)
-        .ok_or_else(|| GatewayError::InvalidRequest {
+        .ok_or_else(|| GatewayError::NotFound {
             message: format!("unknown provider `{id}`"),
         })
 }
@@ -247,7 +247,7 @@ fn base_route<'a>(
     base.routes
         .iter_mut()
         .find(|route| route.alias == alias)
-        .ok_or_else(|| GatewayError::InvalidRequest {
+        .ok_or_else(|| GatewayError::NotFound {
             message: format!("unknown route `{alias}`"),
         })
 }
@@ -292,7 +292,7 @@ fn no_content() -> Response {
 }
 
 fn not_found(message: &str) -> Response {
-    error_response::response(&GatewayError::InvalidRequest {
+    error_response::response(&GatewayError::NotFound {
         message: message.to_owned(),
     })
 }
@@ -457,7 +457,7 @@ pub async fn delete_key(
         .mutate(&state, |base, file| {
             let provider = base_provider(base, file, &id)?;
             if index >= provider.keys.len() {
-                return Err(GatewayError::InvalidRequest {
+                return Err(GatewayError::NotFound {
                     message: format!("key {index} does not exist for `{id}`"),
                 });
             }
@@ -489,7 +489,7 @@ pub async fn update_key(
             let key = provider
                 .keys
                 .get_mut(index)
-                .ok_or_else(|| GatewayError::InvalidRequest {
+                .ok_or_else(|| GatewayError::NotFound {
                     message: format!("key {index} does not exist for `{id}`"),
                 })?;
             key.weight = body.weight;
