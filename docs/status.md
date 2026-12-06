@@ -103,6 +103,9 @@ Avancée hors phase, à la demande du mainteneur : **T3.19 (partie GenAI)**, poi
 `/genai/{v1,v1beta}/models/...`, fait le 2026-12-05 ; SDK Google Python et TypeScript vérifiés en
 CI. Reste Bedrock.
 
+En cours, hors phase : **T4.4** SDK d'administration. TypeScript fait le 2026-12-05
+(`@buntuu/cli/admin`) ; reste Python et la documentation de génération pour les autres langages.
+
 ## Releases publiées
 
 Procédure : [docs/release.md](release.md). Chaque release est vérifiée depuis les registres
