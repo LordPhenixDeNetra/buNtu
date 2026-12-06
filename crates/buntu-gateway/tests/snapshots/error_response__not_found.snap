@@ -1,0 +1,12 @@
+---
+source: crates/buntu-gateway/tests/error_response.rs
+assertion_line: 80
+expression: body
+---
+{
+  "error": {
+    "code": "not_found",
+    "message": "not found: unknown route `chat`",
+    "type": "invalid_request_error"
+  }
+}

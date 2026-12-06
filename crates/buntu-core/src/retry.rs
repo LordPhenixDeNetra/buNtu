@@ -37,6 +37,7 @@ pub fn classify(error: &GatewayError) -> ErrorClass {
         | GatewayError::ProviderUnavailable { .. }
         | GatewayError::Timeout => ErrorClass::Recoverable,
         GatewayError::InvalidRequest { .. }
+        | GatewayError::NotFound { .. }
         | GatewayError::Authentication
         | GatewayError::BudgetExceeded
         | GatewayError::AllTargetsFailed { .. }
