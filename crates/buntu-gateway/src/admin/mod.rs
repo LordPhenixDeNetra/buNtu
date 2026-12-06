@@ -83,6 +83,25 @@ pub async fn require_token(
         handlers::RequestLogView,
         handlers::RequestLogPage,
         handlers::StatsView,
-    ))
+    )),
+    modifiers(&BearerAuth),
+    security(("bearer" = []))
 )]
 pub struct AdminApi;
+
+/// Déclare le jeton `Authorization: Bearer` exigé par toute l'API : sans lui, un client généré
+/// depuis `openapi.json` ne saurait pas s'authentifier.
+struct BearerAuth;
+
+impl utoipa::Modify for BearerAuth {
+    fn modify(&self, openapi: &mut utoipa::openapi::OpenApi) {
+        use utoipa::openapi::security::{Http, HttpAuthScheme, SecurityScheme};
+        openapi
+            .components
+            .get_or_insert_with(Default::default)
+            .add_security_scheme(
+                "bearer",
+                SecurityScheme::Http(Http::new(HttpAuthScheme::Bearer)),
+            );
+    }
+}
