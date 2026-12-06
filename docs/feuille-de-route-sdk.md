@@ -81,13 +81,15 @@ console.
 - [x] **Python** (2026-12-06) : `buntuu.admin`, dans le paquet existant. Mêmes principes
   (`Bearer`, `list()` par curseur, `AdminError` avec `code`), bibliothèque standard seulement ;
   réponses en `dict`. Testé contre buNtu au job `sdk`.
-- [ ] Documentation « générer un client pour un autre langage » depuis `openapi.json`
-  (openapi-generator), sans maintenir d'autres SDK à la main.
+- [x] Documentation « générer un client pour un autre langage » depuis `openapi.json`
+  (openapi-generator), sans maintenir d'autres SDK à la main (2026-12-06,
+  [langages.md](langages.md#api-dadministration-depuis-un-autre-langage)). La spécification a
+  d'abord été rendue valide pour les générateurs (#86) ; client Go généré et vérifié contre buNtu.
 
 ## Ordre conseillé
 
 1. ~~ADR-0010 et fermeture de la question du cahier~~ : fait le 2026-11-30.
 2. ~~Go dans le job `sdk`~~ : fait le 2026-11-30.
 3. ~~Nom du paquet Python, paquet, `serve()` et publication sur PyPI~~ : faits le 2026-11-30.
-4. SDK d'administration TypeScript puis Python (T4.4, phase 4).
+4. ~~SDK d'administration TypeScript puis Python (T4.4, phase 4)~~ : faits le 2026-12-06.
 5. Le reste à la demande.

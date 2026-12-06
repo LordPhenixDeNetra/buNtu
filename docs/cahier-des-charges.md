@@ -676,7 +676,7 @@ Le projet compte environ 395 jours de travail estimés, soit environ 2 ans et 3 
 - [ ] **T4.1** Requêtes hedged — 3 j — FR-RTE-8.
 - [ ] **T4.2** MCP « code mode » en bac à sable WASM — 10 j — FR-MCP-5.
 - [ ] **T4.3** Expérimentation io\_uring + kTLS, gardée si gain ≥ 15 % — 8 j.
-- [ ] **T4.4** SDK d'administration TypeScript et Python — 8 j — FR-EXT-5.
+- [x] **T4.4** SDK d'administration TypeScript et Python — 8 j — FR-EXT-5.
 - [ ] **T4.5** Outil `buntu import` depuis d'autres passerelles — 6 j — UC8.
 
 ## 14. Planning et jalons
